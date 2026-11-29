@@ -30,7 +30,7 @@ Group repo: NoCountryforRipple · Folder owner: Aykut
 |---|---|
 | Pre-report (design and simulation) | 22 Nov 2026 |
 | Feedback presentation | 25 Nov 2026 |
-| PCB files for sponsored production | 30 Nov 2026 |
+| PCB files for sponsored production | 30 Nov 2026 (Rev B, after the 25 Nov feedback) |
 | Hardware demo | 4 Jan 2027 |
 
 ## Decision log
@@ -78,10 +78,18 @@ Group repo: NoCountryforRipple · Folder owner: Aykut
 | 2026-11-22 | R28 stays 2.49 kΩ (8.26 A limit); alternative R28 values 2.37 kΩ (7.94 A) and 2.32 kΩ (7.80 A) added to the BOM as not-fitted spares | Priority is 12 V / 7.5 A in regulation; the limit must stay above 7.5 A with worst-case tolerances. The real limit is measured on the bench and R28 swapped if it should be closer to 7.5 A. Order about 95 USD. |
 | 2026-11-22 | More R28 alternatives in the BOM: 2.26 kΩ (7.64 A), 2.21 kΩ (7.50 A) and 1.54 kΩ (5.53 A, standard 5 A design as a fallback) | The 7.5 A target is read as "limit just above 7.5 A". 2.49 kΩ is fitted first (overload guaranteed), then the limit is measured and R28 swapped to bring it to about 7.6 A; the bench measurement removes the part-tolerance error. Order about 95.6 USD. |
 | 2026-11-22 | Budget taken as 100 USD including 20 % VAT (about 83 USD without VAT): spare LTC7801 dropped, one of each alternative R28 value instead of two | Whole order about 80.1 USD without VAT (about 96 USD with VAT). U1 has no spare, so it must be soldered carefully. Open points: Özdisan prices (not quoted), exchange rate, import VAT/broker fees on the Mouser part (or an EKOM quote for U1). |
+| 2026-11-28 | Rev B, from the course feedback after the 25 Nov presentation: add-on 2 removed; the LTC7801's built-in peak current limit is used with R5 = 7 mΩ (Susumu PRL1632-R007-F-T1, 1 W, 0612) | The professor asked whether the IC's own limit could do the job. 66 / 75 / 84 mV ÷ 7 mΩ = 9.4 / 10.7 / 12.0 A peak, above the 8.52 A peak needed for 7.5 A at 48 V even with a minimum-threshold part (8 mΩ would not be: 8.25 A). LTspice with the min/typ/max threshold: 7.50 A at 11.994 V into 1.6 Ω in every case, hiccup in a short (2.55–3.35 A average), clean recovery. Removes 20 parts and the crowded top-right corner. |
+| 2026-11-28 | Rev B MOSFETs in TO-252: Q1/Q2 Infineon IPD135N08N3 G, Q3 IPD040N08NF2S | Requested (easier hand soldering, copper around the tabs). Average efficiency at 5 A 96.23 % (Rev A SuperSO8: 96.71 %, same model); Q1 about 84 °C at 7.5 A / 48 V with 40 K/W. Both at EKOM: 2.24 / 2.90 USD. |
+| 2026-11-28 | Vout trim positions R29 (in series with R8) and R30 (in series with R9), 0 Ω | Requested: a few ohms in R29 raises VOUT by 0.08 mV/Ω, in R30 lowers it by about 1.1 mV/Ω. |
+| 2026-11-28 | `design_calc.m` UVLO section renamed to the board names R12/R13/R14 | It used R3/R4/R5 locally, which clashed with the board's R3 (BG gate resistor) and R5 (sense resistor). |
+| 2026-11-29 | Schematic redrawn with direct wires (no connection-by-label); board re-laid out at 110 × 76 mm with every reference and both names on the silkscreen; input ceramics in one row centred above Q1/Q2 | Course feedback. Netlist checked pin by pin against the design intent and the board (no differences); KiCad 7 DRC: no clearance errors, 0 unconnected. JP1 (parallel 0 Ω for add-on 1) kept as it is. |
+| 2026-11-29 | Sourcing: Özdisan first, except L1, U1 and the MOSFETs (course request); R12 1.00 MΩ and R13 56 kΩ (Özdisan stock) instead of 1.02 MΩ / 53.6 kΩ | Özdisan prices are estimates because its site shows none. |
+| 2026-11-29 | Independent review ("second AI loop", `review/REVIEW_RevB_2026-11-29.md`): R6 = R7 = 1 Ω (were 10 Ω) and C24 = 10 nF C0G (was 1 nF); R14 = 22.1 kΩ (was 23.7 kΩ); 22 extra GND vias at the Q2/Q3 source pads; GND pours solid to SMD pads | The LTC7801 sinks about 850 µA into SENSE− at 12 V out; through 10 Ω that is an 8.5 mV offset that lowered the minimum current limit to 8.2 A, so a low-threshold IC could not deliver 7.5 A at 48 V (worst case 6.6 A). With 1 Ω the worst case is 7.71 A. OVLO could trip at about 49–50 V; now 53.7–63.4 V (RUN on 15.2–17.9 V). Live plug-in at 48 V can ring to 64 V with 1 µH leads (C1 is 63 V): connect first, then switch the supply on, as in Rev A. Order about 73.4 USD excl. VAT (about 88 USD with VAT). |
 
 ## Folder layout
 
 - `calc/`: analytical calculations (MATLAB `.m`, tested in GNU Octave; `*_output.txt` holds the printed results)
 - `sim/`: simulations. `sim/ltspice/` holds the main LTspice files (ADI's LTC7801 model); the top level holds the earlier ngspice cross-check netlists (see sim/README.md)
-- `kicad/`: KiCad project (schematic, 4-layer PCB, project libraries, BOM); see kicad/README.md
+- `kicad/`: KiCad project (schematic, 4-layer PCB, project libraries, BOM, `fab/` Gerbers and drill files); see kicad/README.md
 - `docs/`: pre-report (Word + PDF preview) and its figures
+- `review/`: independent design reviews (Rev B: `REVIEW_RevB_2026-11-29.md`)

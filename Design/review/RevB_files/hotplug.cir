@@ -1,0 +1,35 @@
+* Rev B live plug-in at 48 V into J1: cable L/R, Q3 body diode (Q3 still off, gate RC 100k*Ciss ~0.3 ms), C1 + 6x2.2uF
+.param Lc=1u
+V1 src 0 PWL(0 0 50n 48)
+Rc src a 50m
+Lcab a b {Lc}
+* J1 pin1 = VIN (node b); return path: circuit GND -> Q3 body diode (source=anode) -> VIN_N -> supply 0
+Dbody cg 0 DQ3
+.model DQ3 D(IS=1e-10 N=1.2 RS=1.5m BV=85 CJO=2n TT=40n)
+* C1 82uF polymer, 18 mOhm, 5 nH
+C1 b c1m 82u
+R1x c1m c1l 18m
+L1x c1l cg 5n
+* 6 x 2.2 uF / 100 V 1210 X7R derated to ~1.1 uF each at 48 V
+Ccer b cerm 6.6u
+Rcer cerm cerl 0.5m
+Lcer cerl cg 0.3n
+* UVLO divider + LTC7801 quiescent negligible
+Rdiv b cg 1.08Meg
+.tran 5n 200u 0 5n
+.control
+foreach lc 0.5u 1u
+  alterparam Lc = $lc
+  reset
+  run
+  let vc = v(b)-v(cg)
+  meas tran vpk MAX vc
+  meas tran vbmax MAX v(b)
+  meas tran vq3min MIN v(cg)
+  meas tran vq3max MAX v(cg)
+  meas tran ipk MAX i(V1)
+  meas tran imn MIN i(V1)
+  meas tran vend FIND vc AT=190u
+end
+.endc
+.end

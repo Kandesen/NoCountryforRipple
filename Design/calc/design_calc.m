@@ -1,7 +1,8 @@
 function design_calc()
 % DESIGN_CALC  EE463 60 W synchronous buck converter - analytical design
-%   Controller : ADI LTC7801 (peak current mode, 150 V)
-%   MOSFETs    : Infineon BSC117N08NS5 (high and low side)
+%   Rev B (Nov 2026): TO-252 MOSFETs, add-on 2 removed (LTC7801 built-in current limit, 7 mOhm sense resistor)
+%   Controller : ADI LTC7801 (peak current mode, 150 V), E grade
+%   MOSFETs    : Infineon IPD135N08N3 G (Q1 high side, Q2 low side), IPD040N08NF2S (Q3 reverse polarity)
 %   Inductor   : Wurth 74435582200, 22 uH, 7 mOhm
 %   Run in MATLAB or GNU Octave:  >> design_calc
 %   Component data are datasheet typical values unless noted.
@@ -26,42 +27,45 @@ F117 = struct('rds',9.6e-3,'rg',1.1,'qsw',6e-9,'qg',15e-9,'qgSync',13e-9, ...
               'vpl',5.0,'qoss40',19e-9,'qrrSpec',45e-9,'qrrIf',25,'vsd',0.8);
 F040 = struct('rds',3.4e-3,'rg',1.2,'qsw',15e-9,'qg',43e-9,'qgSync',37e-9, ...
               'vpl',4.8,'qoss40',52e-9,'qrrSpec',80e-9,'qrrIf',50,'vsd',0.8);
-F030 = struct('rds',2.6e-3);   % BSC030N08NS5 (reverse-polarity Q3): typ 2.6 mOhm, max 3.0 mOhm at VGS = 10 V
+% Rev B parts in TO-252 (DPAK), requested for easier soldering and more copper around the switches
+F135 = struct('rds',11.4e-3,'rg',2.0,'qsw',8e-9,'qg',19e-9,'qgSync',15e-9, ...   % IPD135N08N3 G: 11.4 / 13.5 mOhm typ / max
+              'vpl',5.5,'qoss40',25e-9,'qrrSpec',74e-9,'qrrIf',45,'vsd',0.8);
+F040F2 = struct('rds',3.4e-3); % IPD040N08NF2S (reverse-polarity Q3): typ 3.4 mOhm, max 4.0 mOhm at VGS = 10 V
+% Rev A comparison only: BSC117N08NS5 (F117) and BSC040N08NS5 (F040) above, both SuperSO8
 P.kHot  = 1.45;   % RDS(on) multiplier at Tj ~ 90-100 C
 P.kPar  = 2.0;    % switching-time multiplier for PCB/package inductance
 
 %% ---------------- Passives ----------------
 P.L = 22e-6;  P.DCR = 7e-3;  P.kCu = 1.24;  P.Isat = 18;
-P.Rsense = 6e-3;
+P.Rsense = 7e-3;                               % R5, Susumu PRL1632-R007-F-T1 (1 W, 0612)
 P.CinCer = 6*1.0e-6;  P.EsrCin  = 3e-3/6;     % 6 x 2.2 uF / 100 V X7R 1210 (DC-bias derated)
 P.CoCer  = 4*10e-6;   P.EsrCoC  = 3e-3/4;     % 4 x 22 uF / 25 V X7R 1210 (DC-bias derated)
 P.CoPoly = 100e-6;    P.EsrPoly = 36e-3;      % 1 x 100 uF / 25 V polymer (KEMET A768EB107M1ELAS036)
 P.Rconn = 2e-3;  P.RpcbIn = 1.5e-3;  P.RpcbOut = 2.0e-3;
-P.Ruvlo = 1.1e6;  P.RrpGate = 100e3;  P.VrpZ = 12;
-P.Pcc = 1.2e-3*12;                             % optional current-limit circuit
+P.Ruvlo = 1.08e6;  P.RrpGate = 100e3;  P.VrpZ = 12;
 
 FSW = 200e3;
 
 %% 1. Switching-frequency sweep
 fprintf('=== 1. Switching-frequency sweep (L = 22 uH, 5 A) ===\n');
 for f = [150 200 250 300 350 400]*1e3
-    e  = etaAvg(P, F117, F117, F030, f, P.IoRated, true);
-    r  = losses(P, F117, F117, F030, 48, P.IoRated, f, true);
+    e  = etaAvg(P, F135, F135, F040F2, f, P.IoRated, true);
+    r  = losses(P, F135, F135, F040F2, 48, P.IoRated, f, true);
     fprintf('  f = %3.0f kHz  avg eta = %6.2f %%  bonus = %5.2f  dI@48V = %.2f A (%2.0f %%)\n', ...
             f/1e3, 100*e, bonusPts(e), r.dI, 100*r.dI/P.IoRated);
 end
 
-%% 2. Low-side MOSFET choice
-fprintf('\n=== 2. Low-side MOSFET choice at %.0f kHz ===\n', FSW/1e3);
-fprintf('  LS = BSC117N08NS5: avg eta 5 A = %.2f %%, 7.5 A = %.2f %%\n', ...
-        100*etaAvg(P,F117,F117,F030,FSW,P.IoRated,true), 100*etaAvg(P,F117,F117,F030,FSW,P.IoOvl,true));
-fprintf('  LS = BSC040N08NS5: avg eta 5 A = %.2f %%, 7.5 A = %.2f %%\n', ...
-        100*etaAvg(P,F117,F040,F030,FSW,P.IoRated,true), 100*etaAvg(P,F117,F040,F030,FSW,P.IoOvl,true));
+%% 2. MOSFET choice (Rev A SuperSO8 vs Rev B TO-252)
+fprintf('\n=== 2. MOSFET choice at %.0f kHz ===\n', FSW/1e3);
+fprintf('  Rev A  Q1/Q2 = BSC117N08NS5 (SuperSO8): avg eta 5 A = %.2f %%, 7.5 A = %.2f %%\n', ...
+        100*etaAvg(P,F117,F117,F040F2,FSW,P.IoRated,true), 100*etaAvg(P,F117,F117,F040F2,FSW,P.IoOvl,true));
+fprintf('  Rev B  Q1/Q2 = IPD135N08N3 G (TO-252):  avg eta 5 A = %.2f %%, 7.5 A = %.2f %%\n', ...
+        100*etaAvg(P,F135,F135,F040F2,FSW,P.IoRated,true), 100*etaAvg(P,F135,F135,F040F2,FSW,P.IoOvl,true));
 
 %% 3. Operating points and loss breakdown at rated load
 fprintf('\n=== 3. Operating points (f = %.0f kHz, 5 A) ===\n', FSW/1e3);
 R = cell(1,4);
-for k = 1:4, R{k} = losses(P, F117, F117, F030, P.VinPts(k), P.IoRated, FSW, true); end
+for k = 1:4, R{k} = losses(P, F135, F135, F040F2, P.VinPts(k), P.IoRated, FSW, true); end
 fprintf('  %-34s', ''); fprintf('%9.0f V', P.VinPts); fprintf('\n');
 q = {'D','duty cycle'; 'dI','inductor ripple [A pp]'; 'Ipk','inductor peak [A]'; ...
      'Irms','inductor RMS [A]'; 'Icin','input-cap RMS [A]'; 'Iin','input current [A]'};
@@ -78,34 +82,54 @@ for m = 1:numel(R{1}.names)
 end
 fprintf('  %-34s', 'TOTAL');            for k = 1:4, fprintf('%11.3f', R{k}.Ploss); end; fprintf('\n');
 fprintf('  %-34s', 'Efficiency [%]');   for k = 1:4, fprintf('%11.2f', 100*R{k}.eta); end; fprintf('\n');
-ea  = etaAvg(P, F117, F117, F030, FSW, P.IoRated, true);
-eab = etaAvg(P, F117, F117, F030, FSW, P.IoRated, false);
+ea  = etaAvg(P, F135, F135, F040F2, FSW, P.IoRated, true);
+eab = etaAvg(P, F135, F135, F040F2, FSW, P.IoRated, false);
 fprintf('  average efficiency = %.2f %%  ->  efficiency bonus ~ %+.1f points\n', 100*ea, bonusPts(ea));
-fprintf('  (base converter without the two optional add-ons: %.2f %%)\n', 100*eab);
+fprintf('  (base converter without add-on 1, i.e. JP1 fitted instead of Q3: %.2f %%)\n', 100*eab);
 
 %% 4. Overload
 fprintf('\n=== 4. Overload 7.5 A (f = %.0f kHz) ===\n', FSW/1e3);
 for v = P.VinPts
-    r = losses(P, F117, F117, F030, v, P.IoOvl, FSW, true);
+    r = losses(P, F135, F135, F040F2, v, P.IoOvl, FSW, true);
     fprintf('  Vin = %2.0f V  eta = %.2f %%  Ploss = %.2f W  Ipk = %.2f A  Iin = %.2f A\n', ...
             v, 100*r.eta, r.Ploss, r.Ipk, r.Iin);
 end
 
-%% 5. Current sensing / built-in current limit
-fprintf('\n=== 5. Current sensing / built-in limit ===\n');
-r48 = losses(P, F117, F117, F030, 48, P.IoOvl, FSW, true);
-fprintf('  RSENSE(max) for 7.5 A = %.2f mOhm -> chosen %.0f mOhm\n', ...
-        1e3*P.Vsense(1)/(P.IoOvl + r48.dI/2), 1e3*P.Rsense);
-Ilim = P.Vsense/P.Rsense;
-fprintf('  peak current limit min/typ/max = %.1f / %.1f / %.1f A  (inductor Isat %.0f A)\n', Ilim, P.Isat);
+%% 5. Current sensing / built-in current limit (replaces add-on 2 in Rev B)
+fprintf('\n=== 5. Current sensing / LTC7801 built-in current limit ===\n');
+r48 = losses(P, F135, F135, F040F2, 48, P.IoOvl, FSW, true);
+r20 = losses(P, F135, F135, F040F2, 20, P.IoOvl, FSW, true);
+fprintf('  peak inductor current needed at 7.5 A: %.2f A (20 V) / %.2f A (48 V)\n', r20.Ipk, r48.Ipk);
+fprintf('  RSENSE(max) so that the MIN threshold still passes 7.5 A at 48 V = %.2f mOhm -> chosen %.0f mOhm\n', ...
+        1e3*P.Vsense(1)/r48.Ipk, 1e3*P.Rsense);
+% SENSE- sinks ~850 uA when VSENSE- > INTVCC + 0.5 V (always at 12 V out). Through the filter resistor R7 this
+% adds an offset that makes the sensed voltage look larger, i.e. it LOWERS the current limit (independent review, 29 Nov).
+Isn = 850e-6;
+for Rf = [10 1]
+    Ilim = (P.Vsense - Isn*Rf)/P.Rsense;
+    fprintf('  R6/R7 = %2.0f Ohm: offset %.2f mV -> peak limit min/typ/max = %.2f / %.2f / %.2f A\n', Rf, 1e3*Isn*Rf, Ilim);
+end
+Rf = 1;                                         % Rev B after review: R6 = R7 = 1 Ohm, C24 = 10 nF C0G (same time constant)
+Ilim = (P.Vsense - Isn*Rf)/P.Rsense;
+IlimW = (P.Vsense(1) - Isn*Rf)/(P.Rsense*1.01); % minimum threshold, R5 +1 %
+fprintf('  inductor Isat %.0f A; margin of the min limit over the 48 V peak: %.0f %%\n', P.Isat, 100*(Ilim(1)/r48.Ipk - 1));
+for v = [20 48]
+    dIv  = P.Vo*(1 - P.Vo/v)/(P.L*FSW);
+    dIvW = P.Vo*(1 - P.Vo/v)/(0.8*P.L*0.85*FSW);   % L -20 %, fsw -15 %
+    fprintf('  Vin = %2.0f V: average output current at the limit (min/typ/max) = %.1f / %.1f / %.1f A; worst case (min IC, R5 +1 %%, L -20 %%, fsw -15 %%) = %.2f A\n', ...
+            v, Ilim - dIv/2, IlimW - dIvW/2);
+end
 Isc = 0.45*Ilim(2) - (P.tonMin*48/P.L)/2;
-fprintf('  short-circuit current (foldback, datasheet formula) ~ %.1f A\n', Isc);
+fprintf('  short circuit: foldback to ~40 %% of the limit, then REGSD hiccup -> ~ %.1f A (datasheet formula)\n', Isc);
+Pr5 = (Ilim(3) - P.Vo*(1-P.Vo/20)/(P.L*FSW)/2)^2*P.Rsense;
+fprintf('  R5 worst case (max-threshold IC, held at the limit, 20 V): %.2f W vs 1 W rating\n', Pr5);
+fprintf('  LTspice check: sim/ltspice/rev_b/builtin_limit_7m.asc (Rsense 6.25 / 7 / 7.95 mOhm emulate min/typ/max)\n');
 
 %% 6. Ripple
 fprintf('\n=== 6. Output / input ripple ===\n');
 w = 2*pi*FSW;
 for v = P.VinPts
-    r  = losses(P, F117, F117, F030, v, P.IoRated, FSW, true);
+    r  = losses(P, F135, F135, F040F2, v, P.IoRated, FSW, true);
     zc = 1/(1j*w*P.CoCer) + P.EsrCoC;   zp = 1/(1j*w*P.CoPoly) + P.EsrPoly;
     z  = 1/(1/zc + 1/zp);
     dv = r.dI*abs(z)*0.81*1.25;          % triangle fundamental, 25 % margin for harmonics
@@ -116,15 +140,14 @@ end
 
 %% 7. Stresses and 8. MOSFET temperatures
 fprintf('\n=== 7. Component stresses ===\n');
-r20 = losses(P, F117, F117, F030, 20, P.IoOvl, FSW, true);
 fprintf('  MOSFET VDS: 48 V + 25 %% ringing = %.0f V vs 80 V rating\n', 48*1.25);
 fprintf('  Inductor at 7.5 A, 48 V: Ipk = %.2f A, Irms = %.2f A (rated 15 A, Isat 18 A)\n', r48.Ipk, r48.Irms);
 fprintf('  Cin RMS current (D = 0.5): %.2f A at 5 A, %.2f A at 7.5 A\n', 0.5*P.IoRated, 0.5*P.IoOvl);
 fprintf('  Input current at 20 V: %.2f A (5 A out), %.2f A (7.5 A out)\n', R{1}.Iin, r20.Iin);
-fprintf('\n=== 8. MOSFET junction temperatures (RthJA ~ 40 K/W, Ta = 30 C) ===\n');
+fprintf('\n=== 8. MOSFET junction temperatures (TO-252, RthJA ~ 40 K/W with 6 cm2 copper, Ta = 30 C) ===\n');
 for io = [P.IoRated P.IoOvl]
     for v = [20 48]
-        r = losses(P, F117, F117, F030, v, io, FSW, true);
+        r = losses(P, F135, F135, F040F2, v, io, FSW, true);
         pHS = r.P(1) + r.P(2) + 0.5*r.P(3) + 0.5*r.P(4);
         pLS = r.P(5) + r.P(6);
         fprintf('  Io = %.1f A, Vin = %2.0f V: P_HS = %.2f W (Tj ~ %.0f C), P_LS = %.2f W (Tj ~ %.0f C)\n', ...
@@ -145,26 +168,24 @@ CC  = 1/(2*pi*RC*fc/5);   CC2 = 1/(2*pi*RC*FSW/2);
 fprintf('  assumed Gcs = %.2f A/V (to be confirmed in simulation)\n', Gcs);
 fprintf('  fc = %.0f kHz -> RC = %.1f k, CC = %.2f nF, CC2 = %.0f pF\n', fc/1e3, RC/1e3, CC*1e9, CC2*1e12);
 
-%% 10. UVLO / OVLO divider  (VIN - R3 - RUN - R4 - OVLO - R5 - GND)
-fprintf('\n=== 10. UVLO / OVLO divider ===\n');
-R3 = 1.02e6; R4 = 53.6e3; R5 = 23.7e3; Rt = R3+R4+R5;
-fprintf('  RUN on = %.1f V, off = %.1f V;  OVLO trip = %.1f V, release = %.1f V\n', ...
-        1.2*Rt/(R4+R5), 1.12*Rt/(R4+R5), 1.2*Rt/R5, 1.1*Rt/R5);
-
-%% 11. Optional precise current limit
-fprintf('\n=== 11. Optional constant-current limit (INA180A1, gain 20) ===\n');
-Vref = 1.24*(1+30.1/10.0);    % TLV431 set as ~5.0 V shunt regulator (30.1k/10.0k)
-fprintf('  TLV431 rail = %.2f V (also supplies INA180)\n', Vref);
-rb = [1.54e3 2.49e3];   % 1.54k: 5 A target; 2.49k (fitted): 7.5 A overload target
-for k = 1:2
-    vset = Vref*rb(k)/(10e3+rb(k));
-    fprintf('  setpoint 10.0k / %.2fk -> %.3f V -> limit %.2f A\n', rb(k)/1e3, vset, vset/(20*P.Rsense));
+fprintf('  Vout trim (0R parts, Rev B): R29 in series with R8 raises Vout, R30 in series with R9 lowers it\n');
+for r29 = [0 100 220 470]
+    fprintf('    R29 = %3.0f Ohm -> Vout = %.3f V\n', r29, P.Vfb*(1 + (RB + r29)/RA));
 end
-iNeed = P.Vfb/RA + P.Vfb/RB;
-fprintf('  injection to pull VOUT to 0 V: %.0f uA -> R_inj <= %.0f k (22 k chosen)\n', 1e6*iNeed, (8.5-1.4)/iNeed/1e3);
+for r30 = [0 10 22 47]
+    fprintf('    R30 = %3.0f Ohm -> Vout = %.3f V\n', r30, P.Vfb*(1 + RB/(RA + r30)));
+end
 
-%% 12. Reverse-polarity MOSFET
-fprintf('\n=== 12. Reverse-polarity MOSFET (low side, BSC030N08NS5) ===\n');
+%% 10. UVLO / OVLO divider  (VIN - R12 - RUN - R13 - OVLO - R14 - GND)
+fprintf('\n=== 10. UVLO / OVLO divider (R12 / R13 / R14) ===\n');
+R12 = 1.00e6; R13 = 56e3; R14 = 22.1e3; Rt = R12+R13+R14;   % Rev B: 1.00M / 56k (Ozdisan stock), R14 22.1k (review: OVLO margin)
+fprintf('  RUN on = %.1f V, off = %.1f V;  OVLO trip = %.1f V, release = %.1f V  (typical thresholds)\n', ...
+        1.2*Rt/(R13+R14), 1.12*Rt/(R13+R14), 1.2*Rt/R14, 1.1*Rt/R14);
+fprintf('  with the 1.1 / 1.3 V threshold limits: RUN on %.1f - %.1f V, OVLO trip %.1f - %.1f V\n', ...
+        1.1*Rt/(R13+R14), 1.3*Rt/(R13+R14), 1.1*Rt/R14, 1.3*Rt/R14);
+
+%% 11. Reverse-polarity MOSFET (add-on 1)
+fprintf('\n=== 11. Reverse-polarity MOSFET (low side, IPD040N08NF2S) ===\n');
 for k = 1:4
     fprintf('  Vin = %2.0f V: Iin = %.2f A, P = %.0f mW\n', P.VinPts(k), R{k}.Iin, 1e3*R{k}.P(end));
 end
@@ -173,6 +194,7 @@ end
 %% ======================= local functions =======================
 function r = losses(P, H, Lw, RP, vin, io, f, addons)
 % Loss model of one operating point. H/Lw/RP: high-side, low-side, reverse-polarity FET data.
+% addons = true includes add-on 1 (Q3 + its gate network); Rev B has no add-on 2.
 d    = P.Vo/vin;
 dI   = P.Vo*(1-d)/(P.L*f);
 ipk  = io + dI/2;  ival = io - dI/2;
@@ -201,9 +223,6 @@ Pl = [ irms2*d*H.rds*P.kHot, ...
        icin^2*P.EsrCin + dI^2/12*min(P.EsrCoC, P.EsrPoly), ...
        io^2*(2*P.Rconn + P.RpcbOut), ...
        vin^2/P.Ruvlo ];
-if addons
-    names{end+1} = 'Current-limit circuit (optional)';  Pl(end+1) = P.Pcc;
-end
 pout = P.Vo*io;
 pin  = pout + sum(Pl);
 for it = 1:3                               % input-side losses depend on input current
@@ -214,7 +233,7 @@ for it = 1:3                               % input-side losses depend on input c
     pin  = pout + sum(Pl) + pInS + pRP;
 end
 names{end+1} = 'Input connector + copper';  Pl(end+1) = pInS;
-if addons, names{end+1} = 'Reverse-polarity FET (optional)'; Pl(end+1) = pRP; end
+if addons, names{end+1} = 'Reverse-polarity FET (add-on 1)'; Pl(end+1) = pRP; end
 r = struct('D',d,'dI',dI,'Ipk',ipk,'Ival',ival,'Irms',sqrt(irms2),'Icin',icin, ...
            'Iin',pin/vin,'Ploss',sum(Pl),'eta',pout/(pout+sum(Pl)));
 r.P = Pl;  r.names = names;

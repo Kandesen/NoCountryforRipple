@@ -1,0 +1,182 @@
+board bbox [110.1, 76.1]
+copper layers 4 min clearance 0.0 min track 0.0
+stackup n/a 'SwigPyObject' object has no attribute 'GetList'
+default clearance 0.2 track 0.2
+
+TRACKS (net, layer): n, widths, total length
+  GND                    F.Cu   n= 31 widths=[0.3, 0.4] len=42.4
+  INTVCC                 F.Cu   n= 16 widths=[0.25, 0.3] len=23.3
+  INTVCC                 In2.Cu n=  4 widths=[0.3] len=11.6
+  Net-(C13-Pad1)         F.Cu   n=  1 widths=[0.4] len=1.0
+  Net-(C20-Pad1)         F.Cu   n=  1 widths=[0.25] len=3.1
+  Net-(D1-K)             F.Cu   n=  3 widths=[0.3] len=8.1
+  Net-(D3-A)             B.Cu   n=  3 widths=[0.4] len=9.9
+  Net-(D3-A)             F.Cu   n=  7 widths=[0.3, 0.4] len=9.0
+  Net-(D3-K)             F.Cu   n=  4 widths=[0.3] len=8.8
+  Net-(L1-Pad2)          F.Cu   n=  1 widths=[0.3] len=2.0
+  Net-(L1-Pad2)          In2.Cu n=  2 widths=[0.3] len=28.7
+  Net-(Q1-G)             F.Cu   n=  2 widths=[0.6] len=11.8
+  Net-(Q1-S)             B.Cu   n=  2 widths=[0.4] len=12.4
+  Net-(Q1-S)             F.Cu   n=  4 widths=[0.3, 0.4] len=5.5
+  Net-(Q2-G)             F.Cu   n=  1 widths=[0.6] len=1.3
+  Net-(R29-Pad1)         F.Cu   n=  1 widths=[0.25] len=0.3
+  Net-(R29-Pad1)         In2.Cu n=  1 widths=[0.25] len=6.5
+  Net-(R30-Pad1)         F.Cu   n=  1 widths=[0.25] len=3.2
+  Net-(U1-BG)            F.Cu   n=  2 widths=[0.3] len=2.5
+  Net-(U1-BG)            In2.Cu n=  5 widths=[0.3] len=34.4
+  Net-(U1-DRVSET)        F.Cu   n=  2 widths=[0.25] len=2.4
+  Net-(U1-DRVSET)        In2.Cu n=  2 widths=[0.25] len=3.1
+  Net-(U1-EXTVCC)        F.Cu   n=  5 widths=[0.3] len=7.9
+  Net-(U1-EXTVCC)        In2.Cu n=  2 widths=[0.3] len=14.3
+  Net-(U1-FREQ)          F.Cu   n=  1 widths=[0.25] len=2.8
+  Net-(U1-FREQ)          In2.Cu n=  2 widths=[0.25] len=8.1
+  Net-(U1-ITH)           F.Cu   n=  3 widths=[0.25] len=6.2
+  Net-(U1-ITH)           In2.Cu n=  3 widths=[0.25] len=5.3
+  Net-(U1-OVLO)          F.Cu   n=  5 widths=[0.25] len=17.5
+  Net-(U1-PGOOD)         B.Cu   n=  2 widths=[0.25] len=4.1
+  Net-(U1-PGOOD)         F.Cu   n=  5 widths=[0.25] len=11.1
+  Net-(U1-RUN)           B.Cu   n=  4 widths=[0.25] len=8.7
+  Net-(U1-RUN)           F.Cu   n=  3 widths=[0.25] len=5.0
+  Net-(U1-SENSE+)        F.Cu   n=  2 widths=[0.25] len=7.3
+  Net-(U1-SENSE-)        F.Cu   n=  2 widths=[0.25] len=7.0
+  Net-(U1-SS)            B.Cu   n=  3 widths=[0.25] len=22.9
+  Net-(U1-SS)            F.Cu   n=  2 widths=[0.25] len=2.3
+  Net-(U1-TG)            F.Cu   n=  4 widths=[0.3] len=4.6
+  Net-(U1-VFB)           F.Cu   n=  8 widths=[0.25] len=16.2
+  VIN                    B.Cu   n=  1 widths=[0.3] len=4.2
+  VIN                    F.Cu   n=  5 widths=[0.3] len=7.1
+  VIN                    In2.Cu n=  5 widths=[0.3] len=30.2
+  VOUT                   F.Cu   n=  5 widths=[0.3] len=10.1
+  VOUT                   In2.Cu n=  3 widths=[0.3] len=43.9
+
+VIAS per net: count, (dia, drill)
+  GND                    198 [(0.6, 0.3)]
+  INTVCC                   2 [(0.6, 0.3)]
+  Net-(D3-A)               2 [(0.6, 0.3)]
+  Net-(L1-Pad2)            2 [(0.6, 0.3)]
+  Net-(Q1-S)               3 [(0.6, 0.3)]
+  Net-(R29-Pad1)           2 [(0.6, 0.3)]
+  Net-(U1-BG)              3 [(0.6, 0.3)]
+  Net-(U1-DRVSET)          2 [(0.6, 0.3)]
+  Net-(U1-EXTVCC)          2 [(0.6, 0.3)]
+  Net-(U1-FREQ)            2 [(0.6, 0.3)]
+  Net-(U1-ITH)             2 [(0.6, 0.3)]
+  Net-(U1-PGOOD)           2 [(0.6, 0.3)]
+  Net-(U1-RUN)             2 [(0.6, 0.3)]
+  Net-(U1-SS)              3 [(0.6, 0.3)]
+  VIN                      5 [(0.6, 0.3)]
+  VOUT                     4 [(0.6, 0.3)]
+
+ZONES
+  GND                    F.Cu         prio=0 clr=0.30 minw=0.25 padconn=3 thermgap=0.30 spoke=0.80 filled=6095.8 mm2 outline=8360.0 mm2
+  VIN                    F.Cu         prio=2 clr=0.30 minw=0.25 padconn=2 thermgap=0.30 spoke=0.80 filled=522.2 mm2 outline=522.5 mm2
+  Net-(L1-Pad2)          F.Cu         prio=2 clr=0.30 minw=0.25 padconn=2 thermgap=0.30 spoke=0.80 filled=91.5 mm2 outline=91.6 mm2
+  Net-(J1-Pin_2)         F.Cu         prio=2 clr=0.30 minw=0.25 padconn=2 thermgap=0.30 spoke=0.80 filled=333.6 mm2 outline=333.7 mm2
+  VOUT                   F.Cu         prio=2 clr=0.30 minw=0.25 padconn=2 thermgap=0.30 spoke=0.80 filled=250.2 mm2 outline=250.2 mm2
+  Net-(Q1-S)             F.Cu         prio=2 clr=0.30 minw=0.25 padconn=2 thermgap=0.30 spoke=0.80 filled=331.4 mm2 outline=331.4 mm2
+  GND                    In1.Cu       prio=0 clr=0.30 minw=0.25 padconn=3 thermgap=0.30 spoke=0.80 filled=8041.9 mm2 outline=8360.0 mm2
+  GND                    In2.Cu       prio=0 clr=0.30 minw=0.25 padconn=3 thermgap=0.30 spoke=0.80 filled=7892.7 mm2 outline=8360.0 mm2
+  GND                    B.Cu         prio=0 clr=0.30 minw=0.25 padconn=3 thermgap=0.30 spoke=0.80 filled=7988.8 mm2 outline=8360.0 mm2
+
+FOOTPRINTS
+  C1    82µ/63V        F.Cu   (119.00, 128.50) rot=-90
+       pad 1 VIN size=(4.00,2.50) drill=(0.00,0.00) at (119.00,124.50) zc=-1
+       pad 2 GND size=(4.00,2.50) drill=(0.00,0.00) at (119.00,132.50) zc=-1
+  C10   100µ/25V       F.Cu   (176.00, 162.50) rot=-90
+       pad 1 VOUT size=(3.50,1.60) drill=(0.00,0.00) at (176.00,159.80) zc=-1
+       pad 2 GND size=(3.50,1.60) drill=(0.00,0.00) at (176.00,165.20) zc=-1
+  C11   2.2µ/100V      F.Cu   (143.50, 113.00) rot=90
+  C12   2.2µ/100V      F.Cu   (148.00, 113.00) rot=90
+  C13   330p/100V      F.Cu   (158.50, 122.60) rot=90
+  C15   100n/100V      F.Cu   (124.40, 151.40) rot=90
+  C16   10µ/25V        F.Cu   (128.40, 150.80) rot=180
+  C17   100n           F.Cu   (140.90, 140.90) rot=90
+  C18   100n           F.Cu   (121.40, 159.40) rot=-90
+  C19   22n            F.Cu   (151.90, 153.20) rot=0
+  C2    2.2µ/100V      F.Cu   (125.50, 113.00) rot=90
+  C20   6.8n           F.Cu   (151.90, 149.00) rot=0
+  C21   150p           F.Cu   (146.30, 153.20) rot=0
+  C22   100n/50V       F.Cu   (128.20, 144.40) rot=180
+  C24   1n C0G         F.Cu   (137.00, 155.20) rot=0
+  C3    2.2µ/100V      F.Cu   (130.00, 113.00) rot=90
+  C4    2.2µ/100V      F.Cu   (134.50, 113.00) rot=90
+  C5    2.2µ/100V      F.Cu   (139.00, 113.00) rot=90
+  C6    22µ/25V        F.Cu   (157.00, 162.00) rot=-90
+  C7    22µ/25V        F.Cu   (161.00, 162.00) rot=-90
+  C8    22µ/25V        F.Cu   (165.00, 162.00) rot=-90
+  C9    22µ/25V        F.Cu   (169.00, 162.00) rot=-90
+  D1    BZT52C12       F.Cu   (121.00, 147.80) rot=180
+  D3    BAT46          F.Cu   (124.20, 140.90) rot=180
+  H1    M3             F.Cu   (104.00, 104.00) rot=0
+  H2    M3             F.Cu   (206.00, 104.00) rot=0
+  H3    M3             F.Cu   (104.00, 172.00) rot=0
+  H4    M3             F.Cu   (206.00, 172.00) rot=0
+  J1    VIN 20–48 V    F.Cu   (111.00, 117.00) rot=-90
+       pad 1 VIN size=(2.08,3.60) drill=(1.40,1.40) at (111.00,117.00) zc=-1
+       pad 2 Net-(J1-Pin_2) size=(2.08,3.60) drill=(1.40,1.40) at (111.00,122.08) zc=-1
+  J2    VOUT 12 V      F.Cu   (197.00, 160.00) rot=90
+       pad 1 VOUT size=(2.08,3.60) drill=(1.40,1.40) at (197.00,160.00) zc=-1
+       pad 2 GND size=(2.08,3.60) drill=(1.40,1.40) at (197.00,154.92) zc=-1
+  JP1   0R             F.Cu   (107.50, 150.00) rot=-90
+       pad 1 Net-(J1-Pin_2) size=(1.23,3.35) drill=(0.00,0.00) at (107.50,147.04) zc=-1
+       pad 2 GND size=(1.23,3.35) drill=(0.00,0.00) at (107.50,152.96) zc=-1
+  L1    22µH 15A       F.Cu   (165.00, 141.00) rot=-90
+       pad 1 Net-(Q1-S) size=(7.00,7.00) drill=(0.00,0.00) at (165.00,132.75) zc=-1
+       pad 2 Net-(L1-Pad2) size=(7.00,7.00) drill=(0.00,0.00) at (165.00,149.25) zc=-1
+  Q1    IPD135N08N3G   F.Cu   (130.00, 126.00) rot=180
+       pad 1 Net-(Q1-G) size=(2.20,1.20) drill=(0.00,0.00) at (135.04,128.28) zc=-1
+       pad 2 VIN size=(3.05,2.75) drill=(0.00,0.00) at (130.41,127.53) zc=-1
+       pad 2 VIN size=(3.05,2.75) drill=(0.00,0.00) at (130.41,124.47) zc=-1
+       pad 2 VIN size=(6.40,5.80) drill=(0.00,0.00) at (128.74,126.00) zc=-1
+       pad 2 VIN size=(3.05,2.75) drill=(0.00,0.00) at (127.06,127.53) zc=-1
+       pad 2 VIN size=(3.05,2.75) drill=(0.00,0.00) at (127.06,124.47) zc=-1
+       pad 3 Net-(Q1-S) size=(2.20,1.20) drill=(0.00,0.00) at (135.04,123.72) zc=-1
+  Q2    IPD135N08N3G   F.Cu   (143.00, 126.00) rot=180
+       pad 1 Net-(Q2-G) size=(2.20,1.20) drill=(0.00,0.00) at (148.04,128.28) zc=-1
+       pad 2 Net-(Q1-S) size=(3.05,2.75) drill=(0.00,0.00) at (143.41,127.53) zc=-1
+       pad 2 Net-(Q1-S) size=(3.05,2.75) drill=(0.00,0.00) at (143.41,124.47) zc=-1
+       pad 2 Net-(Q1-S) size=(6.40,5.80) drill=(0.00,0.00) at (141.74,126.00) zc=-1
+       pad 2 Net-(Q1-S) size=(3.05,2.75) drill=(0.00,0.00) at (140.06,127.53) zc=-1
+       pad 2 Net-(Q1-S) size=(3.05,2.75) drill=(0.00,0.00) at (140.06,124.47) zc=-1
+       pad 3 GND size=(2.20,1.20) drill=(0.00,0.00) at (148.04,123.72) zc=-1
+  Q3    IPD040N08NF2S  F.Cu   (115.00, 141.00) rot=180
+       pad 1 Net-(D1-K) size=(2.20,1.20) drill=(0.00,0.00) at (120.04,143.28) zc=-1
+       pad 2 Net-(J1-Pin_2) size=(3.05,2.75) drill=(0.00,0.00) at (115.42,142.53) zc=-1
+       pad 2 Net-(J1-Pin_2) size=(3.05,2.75) drill=(0.00,0.00) at (115.42,139.47) zc=-1
+       pad 2 Net-(J1-Pin_2) size=(6.40,5.80) drill=(0.00,0.00) at (113.74,141.00) zc=-1
+       pad 2 Net-(J1-Pin_2) size=(3.05,2.75) drill=(0.00,0.00) at (112.06,142.53) zc=-1
+       pad 2 Net-(J1-Pin_2) size=(3.05,2.75) drill=(0.00,0.00) at (112.06,139.47) zc=-1
+       pad 3 GND size=(2.20,1.20) drill=(0.00,0.00) at (120.04,138.72) zc=-1
+  R1    100k           F.Cu   (124.60, 145.00) rot=0
+  R10   0R             F.Cu   (124.60, 159.40) rot=-90
+  R11   0R             F.Cu   (118.20, 159.40) rot=-90
+  R12   1.00M          F.Cu   (128.60, 154.60) rot=180
+  R13   56k            F.Cu   (128.60, 158.20) rot=180
+  R14   23.7k          F.Cu   (128.60, 161.80) rot=180
+  R16   10k            F.Cu   (146.30, 149.00) rot=0
+  R17   36.5k          F.Cu   (151.90, 144.80) rot=0
+  R18   100k           F.Cu   (146.30, 144.80) rot=0
+  R19   100k           F.Cu   (146.30, 140.60) rot=0
+  R2    0R             F.Cu   (133.20, 140.60) rot=90
+  R29   0R             F.Cu   (146.30, 157.40) rot=0
+  R3    0R             F.Cu   (151.40, 128.30) rot=180
+  R30   0R             F.Cu   (151.90, 161.60) rot=0
+  R4    2.2R           F.Cu   (158.50, 126.60) rot=90
+  R5    7m 1W          F.Cu   (165.00, 156.00) rot=-90
+       pad 1 Net-(L1-Pad2) size=(1.18,3.40) drill=(0.00,0.00) at (165.00,155.16) zc=-1
+       pad 2 VOUT size=(1.18,3.40) drill=(0.00,0.00) at (165.00,156.84) zc=-1
+  R6    10R            F.Cu   (133.60, 157.20) rot=90
+  R7    10R            F.Cu   (140.40, 157.20) rot=90
+  R8    140k           F.Cu   (151.90, 157.40) rot=0
+  R9    10.0k          F.Cu   (146.30, 161.60) rot=0
+  TP1   VIN            F.Cu   (154.50, 113.00) rot=0
+  TP10  GND            F.Cu   (112.00, 158.00) rot=0
+  TP11  GND            F.Cu   (189.00, 168.00) rot=0
+  TP12  GND            F.Cu   (137.00, 166.00) rot=0
+  TP2   VOUT           F.Cu   (189.00, 158.60) rot=0
+  TP3   SW             F.Cu   (141.00, 135.00) rot=0
+  TP4   TG             F.Cu   (130.60, 140.60) rot=0
+  TP5   BG             F.Cu   (128.20, 147.60) rot=0
+  TP8   PGOOD          F.Cu   (151.90, 140.60) rot=0
+  TP9   SS             F.Cu   (144.00, 166.50) rot=0
+  U1    LTC7801EFE     F.Cu   (137.00, 147.00) rot=180
