@@ -15,6 +15,7 @@ Open `NoCountryforRipple_Buck.kicad_pro` in KiCad 10. The files were generated w
 | `fab/NoCountryforRipple_Buck_RevB_gerbers.zip` | Gerbers (11 layers, Protel extensions, X2) + Excellon drill files (PTH and NPTH separate), exported with KiCad 7.0.11 |
 | `fab/gerbers/` | The same files unzipped, plus drill maps (PDF) and the Gerber job file |
 | `docs/` | Schematic PDF, layer plots (`pcb_top.png`, `pcb_in1_gnd.png`, `pcb_in2.png`, `pcb_bottom.png` mirrored, `pcb_top_nets.png` with the power copper coloured by net) and `assembly_top.pdf` (pads + fab layer with every reference and value, for hand assembly) |
+| `generator/` | The scripts that generate the schematic, board, BOM and fab files (KiCad 7 Python). Change the design there and re-run them rather than editing the KiCad files by hand; see `generator/README.md` |
 
 ## Rev B changes (course feedback, 25 Nov 2026)
 
