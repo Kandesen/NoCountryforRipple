@@ -1,0 +1,401 @@
+Info: Processing symbol 'C1:Capacitor_SMD:CP_Elec_10x10'.
+Info: Processing symbol 'Q2:Package_TO_SOT_SMD:TO-252-2'.
+Info: Processing symbol 'C9:Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder'.
+Info: Processing symbol 'C16:Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder'.
+Info: Processing symbol 'C21:Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'.
+Info: Processing symbol 'C2:Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder'.
+Info: Processing symbol 'D3:Diode_SMD:D_SOD-123'.
+Info: Processing symbol 'JP1:Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder'.
+Info: Processing symbol 'C10:Capacitor_SMD:CP_Elec_6.3x7.7'.
+Info: Processing symbol 'J1:NCFR:DEGSON_2EDGRC-5.08-02P_1x02_P5.08mm_Horizontal'.
+Info: Processing symbol 'C3:Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder'.
+Info: Processing symbol 'C17:Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'.
+Info: Processing symbol 'H3:MountingHole:MountingHole_3.2mm_M3'.
+Info: Processing symbol 'C22:Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'.
+Info: Processing symbol 'C11:Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder'.
+Info: Processing symbol 'C4:Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder'.
+Info: Processing symbol 'R2:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R3:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'C18:Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'.
+Info: Processing symbol 'H1:MountingHole:MountingHole_3.2mm_M3'.
+Info: Processing symbol 'C5:Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder'.
+Info: Processing symbol 'C12:Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder'.
+Info: Processing symbol 'Q1:Package_TO_SOT_SMD:TO-252-2'.
+Info: Processing symbol 'C24:Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'.
+Info: Processing symbol 'R1:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'C6:Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder'.
+Info: Processing symbol 'C19:Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'.
+Info: Processing symbol 'C13:Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'.
+Info: Processing symbol 'J2:NCFR:DEGSON_2EDGRC-5.08-02P_1x02_P5.08mm_Horizontal'.
+Info: Processing symbol 'H4:MountingHole:MountingHole_3.2mm_M3'.
+Info: Processing symbol 'C7:Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder'.
+Info: Processing symbol 'Q3:Package_TO_SOT_SMD:TO-252-2'.
+Info: Processing symbol 'D1:Diode_SMD:D_SOD-123'.
+Info: Processing symbol 'C20:Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'.
+Info: Processing symbol 'C15:Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'.
+Info: Processing symbol 'C8:Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder'.
+Info: Processing symbol 'H2:MountingHole:MountingHole_3.2mm_M3'.
+Info: Processing symbol 'L1:Inductor_SMD:L_Wuerth_HCI-2212'.
+Info: Processing symbol 'R4:Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder'.
+Info: Processing symbol 'R5:Resistor_SMD:R_0612_1632Metric_Pad1.18x3.40mm_HandSolder'.
+Info: Processing symbol 'R6:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R7:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R8:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R9:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R10:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R11:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R12:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R13:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R14:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R16:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R17:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R18:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R19:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R29:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'R30:Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'.
+Info: Processing symbol 'TP1:TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm'.
+Info: Processing symbol 'TP2:TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm'.
+Info: Processing symbol 'TP3:TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm'.
+Info: Processing symbol 'TP4:TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm'.
+Info: Processing symbol 'TP5:TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm'.
+Info: Processing symbol 'TP6:TestPoint:TestPoint_Pad_D1.5mm'.
+Info: Processing symbol 'TP7:TestPoint:TestPoint_Pad_D1.5mm'.
+Info: Processing symbol 'TP8:TestPoint:TestPoint_Pad_D1.5mm'.
+Info: Processing symbol 'TP9:TestPoint:TestPoint_Pad_D1.5mm'.
+Info: Processing symbol 'TP10:TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm'.
+Info: Processing symbol 'TP11:TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm'.
+Info: Processing symbol 'TP12:TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm'.
+Info: Processing symbol 'TP13:TestPoint:TestPoint_Pad_D1.5mm'.
+Info: Processing symbol 'TP14:TestPoint:TestPoint_Pad_D1.5mm'.
+Info: Processing symbol 'TP15:TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm'.
+Info: Processing symbol 'TP16:TestPoint:TestPoint_Pad_D1.5mm'.
+Info: Processing symbol 'TP17:TestPoint:TestPoint_Pad_D1.5mm'.
+Info: Processing symbol 'TP18:TestPoint:TestPoint_Pad_D1.5mm'.
+Info: Processing symbol 'TP19:TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm'.
+Info: Processing symbol 'U1:NCFR:LTC7801_FE24_AA_HandSolder'.
+Update C10 sheetname to '/'.
+Update C10 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C10 footprint filters to 'CP_*'.
+Update C10 unit metadata.
+Update C11 sheetname to '/'.
+Update C11 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C11 footprint filters to 'C_*'.
+Update C11 unit metadata.
+Update C12 sheetname to '/'.
+Update C12 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C12 footprint filters to 'C_*'.
+Update C12 unit metadata.
+Update C13 sheetname to '/'.
+Update C13 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C13 footprint filters to 'C_*'.
+Add C13 'Do not place' fabrication attribute.
+Update C13 unit metadata.
+Update C15 sheetname to '/'.
+Update C15 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C15 footprint filters to 'C_*'.
+Update C15 unit metadata.
+Update C16 sheetname to '/'.
+Update C16 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C16 footprint filters to 'C_*'.
+Update C16 unit metadata.
+Update C17 sheetname to '/'.
+Update C17 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C17 footprint filters to 'C_*'.
+Update C17 unit metadata.
+Update C18 sheetname to '/'.
+Update C18 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C18 footprint filters to 'C_*'.
+Update C18 unit metadata.
+Update C19 sheetname to '/'.
+Update C19 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C19 footprint filters to 'C_*'.
+Update C19 unit metadata.
+Update C20 sheetname to '/'.
+Update C20 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C20 footprint filters to 'C_*'.
+Update C20 unit metadata.
+Update C21 sheetname to '/'.
+Update C21 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C21 footprint filters to 'C_*'.
+Update C21 unit metadata.
+Update C22 sheetname to '/'.
+Update C22 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C22 footprint filters to 'C_*'.
+Update C22 unit metadata.
+Update C24 sheetname to '/'.
+Update C24 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update C24 footprint filters to 'C_*'.
+Update C24 unit metadata.
+Update D1 sheetname to '/'.
+Update D1 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update D1 footprint filters to 'TO-???* *_Diode_* *SingleDiode* D_*'.
+Update D1 unit metadata.
+Update D3 sheetname to '/'.
+Update D3 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update D3 footprint filters to 'TO-???* *_Diode_* *SingleDiode* D_*'.
+Add D3 'Do not place' fabrication attribute.
+Update D3 unit metadata.
+Update H1 sheetname to '/'.
+Update H1 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update H1 footprint filters to 'MountingHole*'.
+Remove H1 'exclude from position files' fabrication attribute.
+Update H1 unit metadata.
+Update H2 sheetname to '/'.
+Update H2 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update H2 footprint filters to 'MountingHole*'.
+Remove H2 'exclude from position files' fabrication attribute.
+Update H2 unit metadata.
+Update H3 sheetname to '/'.
+Update H3 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update H3 footprint filters to 'MountingHole*'.
+Remove H3 'exclude from position files' fabrication attribute.
+Update H3 unit metadata.
+Update H4 sheetname to '/'.
+Update H4 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update H4 footprint filters to 'MountingHole*'.
+Remove H4 'exclude from position files' fabrication attribute.
+Update H4 unit metadata.
+Update J1 sheetname to '/'.
+Update J1 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update J1 footprint filters to 'TerminalBlock*:*'.
+Update J1 unit metadata.
+Update J2 sheetname to '/'.
+Update J2 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update J2 footprint filters to 'TerminalBlock*:*'.
+Update J2 unit metadata.
+Update JP1 sheetname to '/'.
+Update JP1 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update JP1 footprint filters to 'R_*'.
+Add JP1 'Do not place' fabrication attribute.
+Update JP1 unit metadata.
+Update L1 sheetname to '/'.
+Update L1 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update L1 footprint filters to 'Choke_* *Coil* Inductor_* L_*'.
+Update L1 unit metadata.
+Update Q1 sheetname to '/'.
+Update Q1 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update Q1 unit metadata.
+Update Q2 sheetname to '/'.
+Update Q2 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update Q2 unit metadata.
+Update Q3 sheetname to '/'.
+Update Q3 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update Q3 unit metadata.
+Update R1 sheetname to '/'.
+Update R1 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R1 footprint filters to 'R_*'.
+Update R1 unit metadata.
+Update R2 sheetname to '/'.
+Update R2 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R2 footprint filters to 'R_*'.
+Update R2 unit metadata.
+Update R3 sheetname to '/'.
+Update R3 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R3 footprint filters to 'R_*'.
+Update R3 unit metadata.
+Update R4 sheetname to '/'.
+Update R4 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R4 footprint filters to 'R_*'.
+Add R4 'Do not place' fabrication attribute.
+Update R4 unit metadata.
+Update C1 sheetname to '/'.
+Update R5 sheetname to '/'.
+Update R5 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R5 footprint filters to 'R_*'.
+Update R5 unit metadata.
+Update C1 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R6 sheetname to '/'.
+Update R6 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R6 footprint filters to 'R_*'.
+Update R6 unit metadata.
+Update C1 footprint filters to 'CP_*'.
+Update R7 sheetname to '/'.
+Update R7 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R7 footprint filters to 'R_*'.
+Update R7 unit metadata.
+Update C1 unit metadata.
+Update R8 sheetname to '/'.
+Update R8 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R8 footprint filters to 'R_*'.
+Update R8 unit metadata.
+Update C2 sheetname to '/'.
+Update R9 sheetname to '/'.
+Update R9 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R9 footprint filters to 'R_*'.
+Update R9 unit metadata.
+Update C2 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R10 sheetname to '/'.
+Update R10 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R10 footprint filters to 'R_*'.
+Update R10 unit metadata.
+Update C2 footprint filters to 'C_*'.
+Update R11 sheetname to '/'.
+Update R11 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R11 footprint filters to 'R_*'.
+Add R11 'Do not place' fabrication attribute.
+Update R11 unit metadata.
+Update C2 unit metadata.
+Update R12 sheetname to '/'.
+Update R12 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R12 footprint filters to 'R_*'.
+Update R12 unit metadata.
+Update C3 sheetname to '/'.
+Update R13 sheetname to '/'.
+Update R13 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R13 footprint filters to 'R_*'.
+Update R13 unit metadata.
+Update C3 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R14 sheetname to '/'.
+Update R14 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R14 footprint filters to 'R_*'.
+Update R14 unit metadata.
+Update C3 footprint filters to 'C_*'.
+Update R16 sheetname to '/'.
+Update R16 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R16 footprint filters to 'R_*'.
+Update R16 unit metadata.
+Update C3 unit metadata.
+Update R17 sheetname to '/'.
+Update R17 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R17 footprint filters to 'R_*'.
+Update R17 unit metadata.
+Update C4 sheetname to '/'.
+Update R18 sheetname to '/'.
+Update R18 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R18 footprint filters to 'R_*'.
+Update R18 unit metadata.
+Update C4 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R19 sheetname to '/'.
+Update R19 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R19 footprint filters to 'R_*'.
+Update R19 unit metadata.
+Update C4 footprint filters to 'C_*'.
+Update R29 sheetname to '/'.
+Update R29 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R29 footprint filters to 'R_*'.
+Update R29 unit metadata.
+Update C4 unit metadata.
+Update R30 sheetname to '/'.
+Update R30 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update R30 footprint filters to 'R_*'.
+Update R30 unit metadata.
+Update C5 sheetname to '/'.
+Update TP1 sheetname to '/'.
+Update TP1 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP1 footprint filters to 'Pin* Test*'.
+Update TP1 unit metadata.
+Update C5 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP2 sheetname to '/'.
+Update TP2 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP2 footprint filters to 'Pin* Test*'.
+Update TP2 unit metadata.
+Update C5 footprint filters to 'C_*'.
+Update TP3 sheetname to '/'.
+Update TP3 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP3 footprint filters to 'Pin* Test*'.
+Update TP3 unit metadata.
+Update C5 unit metadata.
+Update TP4 sheetname to '/'.
+Update TP4 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP4 footprint filters to 'Pin* Test*'.
+Update TP4 unit metadata.
+Update C6 sheetname to '/'.
+Update TP5 sheetname to '/'.
+Update TP5 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP5 footprint filters to 'Pin* Test*'.
+Update TP5 unit metadata.
+Update C6 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP6 sheetname to '/'.
+Update TP6 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP6 footprint filters to 'Pin* Test*'.
+Remove TP6 'exclude from BOM' fabrication attribute.
+Remove TP6 'exclude from position files' fabrication attribute.
+Update TP6 unit metadata.
+Update C6 footprint filters to 'C_*'.
+Update TP7 sheetname to '/'.
+Update TP7 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP7 footprint filters to 'Pin* Test*'.
+Remove TP7 'exclude from BOM' fabrication attribute.
+Remove TP7 'exclude from position files' fabrication attribute.
+Update TP7 unit metadata.
+Update C6 unit metadata.
+Update TP8 sheetname to '/'.
+Update TP8 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP8 footprint filters to 'Pin* Test*'.
+Remove TP8 'exclude from BOM' fabrication attribute.
+Remove TP8 'exclude from position files' fabrication attribute.
+Update TP8 unit metadata.
+Update C7 sheetname to '/'.
+Update TP9 sheetname to '/'.
+Update TP9 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP9 footprint filters to 'Pin* Test*'.
+Remove TP9 'exclude from BOM' fabrication attribute.
+Remove TP9 'exclude from position files' fabrication attribute.
+Update TP9 unit metadata.
+Update C7 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP10 sheetname to '/'.
+Update TP10 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP10 footprint filters to 'Pin* Test*'.
+Update TP10 unit metadata.
+Update C7 footprint filters to 'C_*'.
+Update TP11 sheetname to '/'.
+Update TP11 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP11 footprint filters to 'Pin* Test*'.
+Update TP11 unit metadata.
+Update C7 unit metadata.
+Update TP12 sheetname to '/'.
+Update TP12 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP12 footprint filters to 'Pin* Test*'.
+Update TP12 unit metadata.
+Update C8 sheetname to '/'.
+Update TP13 sheetname to '/'.
+Update TP13 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP13 footprint filters to 'Pin* Test*'.
+Remove TP13 'exclude from BOM' fabrication attribute.
+Remove TP13 'exclude from position files' fabrication attribute.
+Update TP13 unit metadata.
+Update C8 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP14 sheetname to '/'.
+Update TP14 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP14 footprint filters to 'Pin* Test*'.
+Remove TP14 'exclude from BOM' fabrication attribute.
+Remove TP14 'exclude from position files' fabrication attribute.
+Update TP14 unit metadata.
+Update C8 footprint filters to 'C_*'.
+Update TP15 sheetname to '/'.
+Update TP15 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP15 footprint filters to 'Pin* Test*'.
+Update TP15 unit metadata.
+Update C8 unit metadata.
+Update TP16 sheetname to '/'.
+Update TP16 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP16 footprint filters to 'Pin* Test*'.
+Remove TP16 'exclude from BOM' fabrication attribute.
+Remove TP16 'exclude from position files' fabrication attribute.
+Update TP16 unit metadata.
+Update C9 sheetname to '/'.
+Update TP17 sheetname to '/'.
+Update TP17 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP17 footprint filters to 'Pin* Test*'.
+Remove TP17 'exclude from BOM' fabrication attribute.
+Remove TP17 'exclude from position files' fabrication attribute.
+Update TP17 unit metadata.
+Update C9 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP18 sheetname to '/'.
+Update TP18 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP18 footprint filters to 'Pin* Test*'.
+Remove TP18 'exclude from BOM' fabrication attribute.
+Remove TP18 'exclude from position files' fabrication attribute.
+Update TP18 unit metadata.
+Update C9 footprint filters to 'C_*'.
+Update TP19 sheetname to '/'.
+Update TP19 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update TP19 footprint filters to 'Pin* Test*'.
+Update TP19 unit metadata.
+Update C9 unit metadata.
+Update U1 sheetname to '/'.
+Update U1 sheetfile to 'NoCountryforRipple_Buck.kicad_sch'.
+Update U1 unit metadata.
+
+
+Info: Total warnings: 0, errors: 0.
