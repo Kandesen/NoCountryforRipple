@@ -32,13 +32,13 @@ P.kPar  = 2.0;    % switching-time multiplier for PCB/package inductance
 
 %% ---------------- Passives ----------------
 P.L = 22e-6;  P.DCR = 7e-3;  P.kCu = 1.24;  P.Isat = 18;
-P.Rsense = 6e-3;
+P.Rsense = 7e-3;   P.RsTol = 0.01;  P.RsTc = 50e-6;   % R5: Yageo PA2512FKE7T0R007E, 1 %, +-50 ppm/K, 3 W
+P.Rfilt = 1.0;     P.Isnsn = 850e-6;                  % R6/R7 sense filter; SENSE- input current at VOUT = 12 V
 P.CinCer = 6*1.0e-6;  P.EsrCin  = 3e-3/6;     % 6 x 2.2 uF / 100 V X7R 1210 (DC-bias derated)
 P.CoCer  = 4*10e-6;   P.EsrCoC  = 3e-3/4;     % 4 x 22 uF / 25 V X7R 1210 (DC-bias derated)
 P.CoPoly = 100e-6;    P.EsrPoly = 36e-3;      % 1 x 100 uF / 25 V polymer (KEMET A768EB107M1ELAS036)
 P.Rconn = 2e-3;  P.RpcbIn = 1.5e-3;  P.RpcbOut = 2.0e-3;
 P.Ruvlo = 1.1e6;  P.RrpGate = 100e3;  P.VrpZ = 12;
-P.Pcc = 1.2e-3*12;                             % optional current-limit circuit
 
 FSW = 200e3;
 
@@ -81,7 +81,7 @@ fprintf('  %-34s', 'Efficiency [%]');   for k = 1:4, fprintf('%11.2f', 100*R{k}.
 ea  = etaAvg(P, F117, F117, F030, FSW, P.IoRated, true);
 eab = etaAvg(P, F117, F117, F030, FSW, P.IoRated, false);
 fprintf('  average efficiency = %.2f %%  ->  efficiency bonus ~ %+.1f points\n', 100*ea, bonusPts(ea));
-fprintf('  (base converter without the two optional add-ons: %.2f %%)\n', 100*eab);
+fprintf('  (base converter without the reverse-polarity add-on: %.2f %%)\n', 100*eab);
 
 %% 4. Overload
 fprintf('\n=== 4. Overload 7.5 A (f = %.0f kHz) ===\n', FSW/1e3);
@@ -91,15 +91,34 @@ for v = P.VinPts
             v, 100*r.eta, r.Ploss, r.Ipk, r.Iin);
 end
 
-%% 5. Current sensing / built-in current limit
-fprintf('\n=== 5. Current sensing / built-in limit ===\n');
+%% 5. Current sensing / LTC7801 built-in current limit (current-limit add-on removed)
+fprintf('\n=== 5. Current sensing / LTC7801 built-in current limit ===\n');
+Voff = P.Isnsn*P.Rfilt;                 % SENSE- current through R7 adds to the sensed voltage
+fprintf('  SENSE- offset through R7 = %.2f mV (R6 = R7 = %.0f Ohm)\n', 1e3*Voff, P.Rfilt);
 r48 = losses(P, F117, F117, F030, 48, P.IoOvl, FSW, true);
-fprintf('  RSENSE(max) for 7.5 A = %.2f mOhm -> chosen %.0f mOhm\n', ...
-        1e3*P.Vsense(1)/(P.IoOvl + r48.dI/2), 1e3*P.Rsense);
-Ilim = P.Vsense/P.Rsense;
-fprintf('  peak current limit min/typ/max = %.1f / %.1f / %.1f A  (inductor Isat %.0f A)\n', Ilim, P.Isat);
-Isc = 0.45*Ilim(2) - (P.tonMin*48/P.L)/2;
-fprintf('  short-circuit current (foldback, datasheet formula) ~ %.1f A\n', Isc);
+need = zeros(1,4);
+for k = 1:4
+    r = losses(P, F117, F117, F030, P.VinPts(k), P.IoOvl, FSW, true);  need(k) = r.Ipk;
+end
+fprintf('  peak inductor current needed at 7.5 A: %.2f A (20 V) ... %.2f A (48 V)\n', need(1), need(4));
+fprintf('  RSENSE(max) so that the min threshold still passes 7.5 A at 48 V = %.2f mOhm -> chosen %.0f mOhm\n', ...
+        1e3*(P.Vsense(1)-Voff)/need(4), 1e3*P.Rsense);
+dT = 80;                                % R5 self-heating in a long overload (estimate)
+RsLo = P.Rsense*(1-P.RsTol)*(1-P.RsTc*dT);   RsHi = P.Rsense*(1+P.RsTol)*(1+P.RsTc*dT);
+IpkMin = (P.Vsense(1)-Voff)/RsHi;  IpkTyp = (P.Vsense(2)-Voff)/P.Rsense;  IpkMax = (P.Vsense(3)-Voff)/RsLo;
+fprintf('  peak limit min / typ / max = %.2f / %.2f / %.2f A (R5 +-1 %%, +-%.0f ppm/K over %.0f K)\n', ...
+        IpkMin, IpkTyp, IpkMax, 1e6*P.RsTc, dT);
+for v = [20 48]
+    d = P.Vo/v;
+    dIn = P.Vo*(1-d)/(P.L*FSW);  dIw = P.Vo*(1-d)/(0.8*P.L*0.85*FSW);
+    fprintf('  Vin = %2.0f V: max average output at the limit, min / typ / max IC = %.2f / %.2f / %.2f A; worst case (min IC, L -20 %%, fsw -15 %%) = %.2f A\n', ...
+            v, IpkMin-dIn/2, IpkTyp-dIn/2, IpkMax-dIn/2, IpkMin-dIw/2);
+end
+IoMax = IpkMax - P.Vo*(1-12/20)/(P.L*FSW)/2;
+fprintf('  heaviest steady overload (max IC, 20 V): %.1f A -> R5 %.2f W (3 W part), L1 %.1f A rms (IR 15 A), J2 %.1f A (12 A)\n', ...
+        IoMax, IoMax^2*RsLo, IoMax, IoMax);
+fprintf('  inductor Isat %.0f A vs peak limit %.1f A (+ min on-time overshoot in a short)\n', P.Isat, IpkMax);
+fprintf('  short circuit: foldback to about 40 %% of the limit, then REGSD hiccup (LTspice: sim/ltspice/builtin_limit/)\n');
 
 %% 6. Ripple
 fprintf('\n=== 6. Output / input ripple ===\n');
@@ -151,20 +170,8 @@ R3 = 1.02e6; R4 = 53.6e3; R5 = 23.7e3; Rt = R3+R4+R5;
 fprintf('  RUN on = %.1f V, off = %.1f V;  OVLO trip = %.1f V, release = %.1f V\n', ...
         1.2*Rt/(R4+R5), 1.12*Rt/(R4+R5), 1.2*Rt/R5, 1.1*Rt/R5);
 
-%% 11. Optional precise current limit
-fprintf('\n=== 11. Optional constant-current limit (INA180A1, gain 20) ===\n');
-Vref = 1.24*(1+30.1/10.0);    % TLV431 set as ~5.0 V shunt regulator (30.1k/10.0k)
-fprintf('  TLV431 rail = %.2f V (also supplies INA180)\n', Vref);
-rb = [1.54e3 2.49e3];   % 1.54k: 5 A target; 2.49k (fitted): 7.5 A overload target
-for k = 1:2
-    vset = Vref*rb(k)/(10e3+rb(k));
-    fprintf('  setpoint 10.0k / %.2fk -> %.3f V -> limit %.2f A\n', rb(k)/1e3, vset, vset/(20*P.Rsense));
-end
-iNeed = P.Vfb/RA + P.Vfb/RB;
-fprintf('  injection to pull VOUT to 0 V: %.0f uA -> R_inj <= %.0f k (22 k chosen)\n', 1e6*iNeed, (8.5-1.4)/iNeed/1e3);
-
-%% 12. Reverse-polarity MOSFET
-fprintf('\n=== 12. Reverse-polarity MOSFET (low side, BSC030N08NS5) ===\n');
+%% 11. Reverse-polarity MOSFET
+fprintf('\n=== 11. Reverse-polarity MOSFET (low side, BSC030N08NS5) ===\n');
 for k = 1:4
     fprintf('  Vin = %2.0f V: Iin = %.2f A, P = %.0f mW\n', P.VinPts(k), R{k}.Iin, 1e3*R{k}.P(end));
 end
@@ -201,9 +208,6 @@ Pl = [ irms2*d*H.rds*P.kHot, ...
        icin^2*P.EsrCin + dI^2/12*min(P.EsrCoC, P.EsrPoly), ...
        io^2*(2*P.Rconn + P.RpcbOut), ...
        vin^2/P.Ruvlo ];
-if addons
-    names{end+1} = 'Current-limit circuit (optional)';  Pl(end+1) = P.Pcc;
-end
 pout = P.Vo*io;
 pin  = pout + sum(Pl);
 for it = 1:3                               % input-side losses depend on input current

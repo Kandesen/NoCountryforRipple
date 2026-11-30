@@ -2,10 +2,10 @@ function loop_gain()
 % LOOP_GAIN  Voltage-loop gain of the LTC7801 peak-current-mode buck (small-signal model)
 %   Control-to-output after Ridley (sampled current loop), Type II gm compensator at ITH.
 %   Sweeps the ITH-to-current gain Gcs (x0.5, x1, x2 of the datasheet-based estimate; x1.75 = 12.5 A/V
-%   measured from the official LTspice LTC7801 model) and the input voltage.
+%   measured from the official LTspice LTC7801 model with 6 mOhm, i.e. about 10.7 A/V with 7 mOhm) and the input voltage.
 %   Run in MATLAB or GNU Octave:  >> loop_gain        (writes loop_gain.csv)
 
-Vo = 12; L = 22e-6; fsw = 200e3; Ts = 1/fsw; Rs = 6e-3;
+Vo = 12; L = 22e-6; fsw = 200e3; Ts = 1/fsw; Rs = 7e-3;   % R5 = 7 mOhm (built-in current limit)
 R  = 2.4;                                   % rated load
 Cc = 40e-6; ESRc = 0.75e-3;                 % ceramics (DC-bias derated)
 Cp = 100e-6; ESRp = 25e-3;                  % polymer

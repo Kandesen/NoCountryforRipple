@@ -1,14 +1,14 @@
 === 1. Switching-frequency sweep (L = 22 uH, 5 A) ===
-  f = 150 kHz  avg eta =  96.80 %  bonus = 16.80  dI@48V = 2.73 A (55 %)
-  f = 200 kHz  avg eta =  96.74 %  bonus = 16.74  dI@48V = 2.05 A (41 %)
-  f = 250 kHz  avg eta =  96.61 %  bonus = 16.61  dI@48V = 1.64 A (33 %)
-  f = 300 kHz  avg eta =  96.44 %  bonus = 16.44  dI@48V = 1.36 A (27 %)
-  f = 350 kHz  avg eta =  96.25 %  bonus = 16.25  dI@48V = 1.17 A (23 %)
-  f = 400 kHz  avg eta =  96.05 %  bonus = 16.05  dI@48V = 1.02 A (20 %)
+  f = 150 kHz  avg eta =  96.78 %  bonus = 16.78  dI@48V = 2.73 A (55 %)
+  f = 200 kHz  avg eta =  96.72 %  bonus = 16.72  dI@48V = 2.05 A (41 %)
+  f = 250 kHz  avg eta =  96.59 %  bonus = 16.59  dI@48V = 1.64 A (33 %)
+  f = 300 kHz  avg eta =  96.42 %  bonus = 16.42  dI@48V = 1.36 A (27 %)
+  f = 350 kHz  avg eta =  96.24 %  bonus = 16.24  dI@48V = 1.17 A (23 %)
+  f = 400 kHz  avg eta =  96.03 %  bonus = 16.03  dI@48V = 1.02 A (20 %)
 
 === 2. Low-side MOSFET choice at 200 kHz ===
-  LS = BSC117N08NS5: avg eta 5 A = 96.74 %, 7.5 A = 96.41 %
-  LS = BSC040N08NS5: avg eta 5 A = 96.64 %, 7.5 A = 96.50 %
+  LS = BSC117N08NS5: avg eta 5 A = 96.72 %, 7.5 A = 96.37 %
+  LS = BSC040N08NS5: avg eta 5 A = 96.62 %, 7.5 A = 96.46 %
 
 === 3. Operating points (f = 200 kHz, 5 A) ===
                                            20 V       24 V       36 V       48 V
@@ -17,7 +17,7 @@
   inductor peak [A]                       5.545      5.682      5.909      6.023
   inductor RMS [A]                        5.010      5.015      5.027      5.035
   input-cap RMS [A]                       2.462      2.515      2.376      2.185
-  input current [A]                       3.082      2.574      1.727      1.302
+  input current [A]                       3.082      2.575      1.727      1.302
   --- losses [W] ---
   HS conduction                           0.210      0.175      0.117      0.088
   HS switching (V-I overlap)              0.126      0.151      0.224      0.297
@@ -29,28 +29,33 @@
   Controller bias                         0.030      0.030      0.030      0.030
   Inductor DCR                            0.218      0.218      0.219      0.220
   Inductor AC (REDEXPERT fit)             0.207      0.315      0.542      0.677
-  Sense resistor                          0.151      0.151      0.152      0.152
+  Sense resistor                          0.176      0.176      0.177      0.177
   Cin + Cout ESR                          0.003      0.003      0.003      0.003
   Output connector + copper               0.150      0.150      0.150      0.150
   UVLO/OVLO divider                       0.000      0.001      0.001      0.002
-  Current-limit circuit (optional)        0.014      0.014      0.014      0.014
   Input connector + copper                0.052      0.036      0.016      0.009
   Reverse-polarity FET (optional)         0.031      0.024      0.018      0.023
-  TOTAL                                   1.637      1.783      2.174      2.505
-  Efficiency [%]                          97.34      97.11      96.50      95.99
-  average efficiency = 96.74 %  ->  efficiency bonus ~ +16.7 points
-  (base converter without the two optional add-ons: 96.80 %)
+  TOTAL                                   1.647      1.793      2.185      2.516
+  Efficiency [%]                          97.33      97.10      96.49      95.97
+  average efficiency = 96.72 %  ->  efficiency bonus ~ +16.7 points
+  (base converter without the reverse-polarity add-on: 96.76 %)
 
 === 4. Overload 7.5 A (f = 200 kHz) ===
-  Vin = 20 V  eta = 96.82 %  Ploss = 2.96 W  Ipk = 8.05 A  Iin = 4.65 A
-  Vin = 24 V  eta = 96.68 %  Ploss = 3.09 W  Ipk = 8.18 A  Iin = 3.88 A
-  Vin = 36 V  eta = 96.26 %  Ploss = 3.50 W  Ipk = 8.41 A  Iin = 2.60 A
-  Vin = 48 V  eta = 95.88 %  Ploss = 3.87 W  Ipk = 8.52 A  Iin = 1.96 A
+  Vin = 20 V  eta = 96.77 %  Ploss = 3.00 W  Ipk = 8.05 A  Iin = 4.65 A
+  Vin = 24 V  eta = 96.64 %  Ploss = 3.13 W  Ipk = 8.18 A  Iin = 3.88 A
+  Vin = 36 V  eta = 96.22 %  Ploss = 3.54 W  Ipk = 8.41 A  Iin = 2.60 A
+  Vin = 48 V  eta = 95.84 %  Ploss = 3.91 W  Ipk = 8.52 A  Iin = 1.96 A
 
-=== 5. Current sensing / built-in limit ===
-  RSENSE(max) for 7.5 A = 7.74 mOhm -> chosen 6 mOhm
-  peak current limit min/typ/max = 11.0 / 12.5 / 14.0 A  (inductor Isat 18 A)
-  short-circuit current (foldback, datasheet formula) ~ 5.5 A
+=== 5. Current sensing / LTC7801 built-in current limit ===
+  SENSE- offset through R7 = 0.85 mV (R6 = R7 = 1 Ohm)
+  peak inductor current needed at 7.5 A: 8.05 A (20 V) ... 8.52 A (48 V)
+  RSENSE(max) so that the min threshold still passes 7.5 A at 48 V = 7.64 mOhm -> chosen 7 mOhm
+  peak limit min / typ / max = 9.18 / 10.59 / 12.05 A (R5 +-1 %, +-50 ppm/K over 80 K)
+  Vin = 20 V: max average output at the limit, min / typ / max IC = 8.63 / 10.05 / 11.50 A; worst case (min IC, L -20 %, fsw -15 %) = 8.38 A
+  Vin = 48 V: max average output at the limit, min / typ / max IC = 8.16 / 9.57 / 11.02 A; worst case (min IC, L -20 %, fsw -15 %) = 7.67 A
+  heaviest steady overload (max IC, 20 V): 11.5 A -> R5 0.91 W (3 W part), L1 11.5 A rms (IR 15 A), J2 11.5 A (12 A)
+  inductor Isat 18 A vs peak limit 12.0 A (+ min on-time overshoot in a short)
+  short circuit: foldback to about 40 % of the limit, then REGSD hiccup (LTspice: sim/ltspice/builtin_limit/)
 
 === 6. Output / input ripple ===
   Vin = 20 V  dI = 1.09 A  Vout ripple ~  17.6 mV pp (limit 120)  Vin ripple (ceramic only) ~ 1.00 V pp
@@ -73,19 +78,13 @@
 === 9. Feedback divider and Type II compensation ===
   VOUT = 0.8*(1+RB/RA) = 12.000 V  (RA = 10.0k, RB = 140k, 0.1 %)
   worst case (VFB 0.788-0.812 V, 0.1 % resistors): 11.798 - 12.203 V  (spec 11.76-12.24 V)
-  assumed Gcs = 7.14 A/V (to be confirmed in simulation)
-  fc = 15 kHz -> RC = 13.9 k, CC = 3.83 nF, CC2 = 115 pF
+  assumed Gcs = 6.12 A/V (to be confirmed in simulation)
+  fc = 15 kHz -> RC = 16.2 k, CC = 3.28 nF, CC2 = 98 pF
 
 === 10. UVLO / OVLO divider ===
   RUN on = 17.0 V, off = 15.9 V;  OVLO trip = 55.6 V, release = 50.9 V
 
-=== 11. Optional constant-current limit (INA180A1, gain 20) ===
-  TLV431 rail = 4.97 V (also supplies INA180)
-  setpoint 10.0k / 1.54k -> 0.664 V -> limit 5.53 A
-  setpoint 10.0k / 2.49k -> 0.991 V -> limit 8.26 A
-  injection to pull VOUT to 0 V: 86 uA -> R_inj <= 83 k (22 k chosen)
-
-=== 12. Reverse-polarity MOSFET (low side, BSC030N08NS5) ===
+=== 11. Reverse-polarity MOSFET (low side, BSC030N08NS5) ===
   Vin = 20 V: Iin = 3.08 A, P = 31 mW
   Vin = 24 V: Iin = 2.57 A, P = 24 mW
   Vin = 36 V: Iin = 1.73 A, P = 18 mW

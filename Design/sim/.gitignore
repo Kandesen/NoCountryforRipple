@@ -7,6 +7,7 @@
 *.plt
 *.asc.bak
 *.tmp
+*.db
 # keep the small step-1 reference results that are already in the repository
 !ltspice/01_powerstage_ideal.raw
 !ltspice/01_powerstage_ideal.log
