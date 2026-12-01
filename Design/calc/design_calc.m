@@ -1,7 +1,7 @@
 function design_calc()
 % DESIGN_CALC  EE463 60 W synchronous buck converter - analytical design
 %   Controller : ADI LTC7801 (peak current mode, 150 V)
-%   MOSFETs    : Infineon BSC117N08NS5 (high and low side)
+%   MOSFETs    : Infineon IPD046N08N5, TO-252 (high side, low side and reverse polarity)
 %   Inductor   : Wurth 74435582200, 22 uH, 7 mOhm
 %   Run in MATLAB or GNU Octave:  >> design_calc
 %   Component data are datasheet typical values unless noted.
@@ -21,12 +21,18 @@ P.Vdrv    = 10.0;                   % DRVSET = INTVCC -> 10 V gate drive
 P.Vextvcc = P.Vo;                   % EXTVCC tied to VOUT
 P.IqCtrl  = 2.5e-3;                 % controller operating current (estimate)
 
-%% ---------------- MOSFET data (Infineon OptiMOS 5, 80 V) ----------------
+%% ---------------- MOSFET data (80 V; hand-solderable TO-252 / DPAK) ----------------
+% IPD046N08N5 (chosen for Q1, Q2 and Q3): datasheet rev 2.1, VDD = 40 V. qgSync estimated from the same-technology BSC040N08NS5 ratio.
+FD46 = struct('rds',4.0e-3,'rg',1.1,'qsw',14e-9,'qg',42e-9,'qgSync',36e-9, ...
+              'vpl',4.8,'qoss40',51e-9,'qrrSpec',46e-9,'qrrIf',45,'vsd',0.8);
+% onsemi FDD86369 (TO-252 alternative): qsw = Qgd + Qgs - Qg(th); qoss40 estimated from Coss(40 V) = 430 pF; vpl estimated.
+F369 = struct('rds',5.9e-3,'rg',2.2,'qsw',17e-9,'qg',36e-9,'qgSync',31e-9, ...
+              'vpl',5.0,'qoss40',38e-9,'qrrSpec',40e-9,'qrrIf',80,'vsd',0.8);
+% BSC117N08NS5 (TDSON-8, previous choice, kept only as a reference row)
 F117 = struct('rds',9.6e-3,'rg',1.1,'qsw',6e-9,'qg',15e-9,'qgSync',13e-9, ...
               'vpl',5.0,'qoss40',19e-9,'qrrSpec',45e-9,'qrrIf',25,'vsd',0.8);
-F040 = struct('rds',3.4e-3,'rg',1.2,'qsw',15e-9,'qg',43e-9,'qgSync',37e-9, ...
-              'vpl',4.8,'qoss40',52e-9,'qrrSpec',80e-9,'qrrIf',50,'vsd',0.8);
-F030 = struct('rds',2.6e-3);   % BSC030N08NS5 (reverse-polarity Q3): typ 2.6 mOhm, max 3.0 mOhm at VGS = 10 V
+FHS = FD46;  FLS = FD46;  FRP = FD46;     % fitted parts: Q1 high side, Q2 low side, Q3 reverse polarity
+P.RthJA = 50;     % K/W, TO-252 on >= 6 cm2 drain copper (IPD046N08N5 datasheet, single-layer 70 um test board)
 P.kHot  = 1.45;   % RDS(on) multiplier at Tj ~ 90-100 C
 P.kPar  = 2.0;    % switching-time multiplier for PCB/package inductance
 
@@ -45,23 +51,27 @@ FSW = 200e3;
 %% 1. Switching-frequency sweep
 fprintf('=== 1. Switching-frequency sweep (L = 22 uH, 5 A) ===\n');
 for f = [150 200 250 300 350 400]*1e3
-    e  = etaAvg(P, F117, F117, F030, f, P.IoRated, true);
-    r  = losses(P, F117, F117, F030, 48, P.IoRated, f, true);
+    e  = etaAvg(P, FHS, FLS, FRP, f, P.IoRated, true);
+    r  = losses(P, FHS, FLS, FRP, 48, P.IoRated, f, true);
     fprintf('  f = %3.0f kHz  avg eta = %6.2f %%  bonus = %5.2f  dI@48V = %.2f A (%2.0f %%)\n', ...
             f/1e3, 100*e, bonusPts(e), r.dI, 100*r.dI/P.IoRated);
 end
 
-%% 2. Low-side MOSFET choice
-fprintf('\n=== 2. Low-side MOSFET choice at %.0f kHz ===\n', FSW/1e3);
-fprintf('  LS = BSC117N08NS5: avg eta 5 A = %.2f %%, 7.5 A = %.2f %%\n', ...
-        100*etaAvg(P,F117,F117,F030,FSW,P.IoRated,true), 100*etaAvg(P,F117,F117,F030,FSW,P.IoOvl,true));
-fprintf('  LS = BSC040N08NS5: avg eta 5 A = %.2f %%, 7.5 A = %.2f %%\n', ...
-        100*etaAvg(P,F117,F040,F030,FSW,P.IoRated,true), 100*etaAvg(P,F117,F040,F030,FSW,P.IoOvl,true));
+%% 2. MOSFET choice (TO-252 for hand soldering)
+fprintf('\n=== 2. MOSFET choice at %.0f kHz (HS / LS) ===\n', FSW/1e3);
+cand = {'IPD046N08N5 / IPD046N08N5 (TO-252, chosen)', FD46, FD46; ...
+        'FDD86369 / FDD86369 (TO-252)',               F369, F369; ...
+        'FDD86369 / IPD046N08N5 (TO-252)',            F369, FD46; ...
+        'BSC117N08NS5 pair (TDSON-8, previous)',      F117, F117};
+for c = 1:size(cand,1)
+    fprintf('  %-44s avg eta 5 A = %.2f %%, 7.5 A = %.2f %%\n', cand{c,1}, ...
+            100*etaAvg(P,cand{c,2},cand{c,3},FRP,FSW,P.IoRated,true), 100*etaAvg(P,cand{c,2},cand{c,3},FRP,FSW,P.IoOvl,true));
+end
 
 %% 3. Operating points and loss breakdown at rated load
 fprintf('\n=== 3. Operating points (f = %.0f kHz, 5 A) ===\n', FSW/1e3);
 R = cell(1,4);
-for k = 1:4, R{k} = losses(P, F117, F117, F030, P.VinPts(k), P.IoRated, FSW, true); end
+for k = 1:4, R{k} = losses(P, FHS, FLS, FRP, P.VinPts(k), P.IoRated, FSW, true); end
 fprintf('  %-34s', ''); fprintf('%9.0f V', P.VinPts); fprintf('\n');
 q = {'D','duty cycle'; 'dI','inductor ripple [A pp]'; 'Ipk','inductor peak [A]'; ...
      'Irms','inductor RMS [A]'; 'Icin','input-cap RMS [A]'; 'Iin','input current [A]'};
@@ -78,15 +88,15 @@ for m = 1:numel(R{1}.names)
 end
 fprintf('  %-34s', 'TOTAL');            for k = 1:4, fprintf('%11.3f', R{k}.Ploss); end; fprintf('\n');
 fprintf('  %-34s', 'Efficiency [%]');   for k = 1:4, fprintf('%11.2f', 100*R{k}.eta); end; fprintf('\n');
-ea  = etaAvg(P, F117, F117, F030, FSW, P.IoRated, true);
-eab = etaAvg(P, F117, F117, F030, FSW, P.IoRated, false);
+ea  = etaAvg(P, FHS, FLS, FRP, FSW, P.IoRated, true);
+eab = etaAvg(P, FHS, FLS, FRP, FSW, P.IoRated, false);
 fprintf('  average efficiency = %.2f %%  ->  efficiency bonus ~ %+.1f points\n', 100*ea, bonusPts(ea));
 fprintf('  (base converter without the reverse-polarity add-on: %.2f %%)\n', 100*eab);
 
 %% 4. Overload
 fprintf('\n=== 4. Overload 7.5 A (f = %.0f kHz) ===\n', FSW/1e3);
 for v = P.VinPts
-    r = losses(P, F117, F117, F030, v, P.IoOvl, FSW, true);
+    r = losses(P, FHS, FLS, FRP, v, P.IoOvl, FSW, true);
     fprintf('  Vin = %2.0f V  eta = %.2f %%  Ploss = %.2f W  Ipk = %.2f A  Iin = %.2f A\n', ...
             v, 100*r.eta, r.Ploss, r.Ipk, r.Iin);
 end
@@ -95,10 +105,10 @@ end
 fprintf('\n=== 5. Current sensing / LTC7801 built-in current limit ===\n');
 Voff = P.Isnsn*P.Rfilt;                 % SENSE- current through R7 adds to the sensed voltage
 fprintf('  SENSE- offset through R7 = %.2f mV (R6 = R7 = %.0f Ohm)\n', 1e3*Voff, P.Rfilt);
-r48 = losses(P, F117, F117, F030, 48, P.IoOvl, FSW, true);
+r48 = losses(P, FHS, FLS, FRP, 48, P.IoOvl, FSW, true);
 need = zeros(1,4);
 for k = 1:4
-    r = losses(P, F117, F117, F030, P.VinPts(k), P.IoOvl, FSW, true);  need(k) = r.Ipk;
+    r = losses(P, FHS, FLS, FRP, P.VinPts(k), P.IoOvl, FSW, true);  need(k) = r.Ipk;
 end
 fprintf('  peak inductor current needed at 7.5 A: %.2f A (20 V) ... %.2f A (48 V)\n', need(1), need(4));
 fprintf('  RSENSE(max) so that the min threshold still passes 7.5 A at 48 V = %.2f mOhm -> chosen %.0f mOhm\n', ...
@@ -124,7 +134,7 @@ fprintf('  short circuit: foldback to about 40 %% of the limit, then REGSD hiccu
 fprintf('\n=== 6. Output / input ripple ===\n');
 w = 2*pi*FSW;
 for v = P.VinPts
-    r  = losses(P, F117, F117, F030, v, P.IoRated, FSW, true);
+    r  = losses(P, FHS, FLS, FRP, v, P.IoRated, FSW, true);
     zc = 1/(1j*w*P.CoCer) + P.EsrCoC;   zp = 1/(1j*w*P.CoPoly) + P.EsrPoly;
     z  = 1/(1/zc + 1/zp);
     dv = r.dI*abs(z)*0.81*1.25;          % triangle fundamental, 25 % margin for harmonics
@@ -135,19 +145,19 @@ end
 
 %% 7. Stresses and 8. MOSFET temperatures
 fprintf('\n=== 7. Component stresses ===\n');
-r20 = losses(P, F117, F117, F030, 20, P.IoOvl, FSW, true);
+r20 = losses(P, FHS, FLS, FRP, 20, P.IoOvl, FSW, true);
 fprintf('  MOSFET VDS: 48 V + 25 %% ringing = %.0f V vs 80 V rating\n', 48*1.25);
 fprintf('  Inductor at 7.5 A, 48 V: Ipk = %.2f A, Irms = %.2f A (rated 15 A, Isat 18 A)\n', r48.Ipk, r48.Irms);
 fprintf('  Cin RMS current (D = 0.5): %.2f A at 5 A, %.2f A at 7.5 A\n', 0.5*P.IoRated, 0.5*P.IoOvl);
 fprintf('  Input current at 20 V: %.2f A (5 A out), %.2f A (7.5 A out)\n', R{1}.Iin, r20.Iin);
-fprintf('\n=== 8. MOSFET junction temperatures (RthJA ~ 40 K/W, Ta = 30 C) ===\n');
+fprintf('\n=== 8. MOSFET junction temperatures (RthJA ~ %.0f K/W, Ta = 30 C) ===\n', P.RthJA);
 for io = [P.IoRated P.IoOvl]
     for v = [20 48]
-        r = losses(P, F117, F117, F030, v, io, FSW, true);
+        r = losses(P, FHS, FLS, FRP, v, io, FSW, true);
         pHS = r.P(1) + r.P(2) + 0.5*r.P(3) + 0.5*r.P(4);
         pLS = r.P(5) + r.P(6);
         fprintf('  Io = %.1f A, Vin = %2.0f V: P_HS = %.2f W (Tj ~ %.0f C), P_LS = %.2f W (Tj ~ %.0f C)\n', ...
-                io, v, pHS, 30+40*pHS, pLS, 30+40*pLS);
+                io, v, pHS, 30+P.RthJA*pHS, pLS, 30+P.RthJA*pLS);
     end
 end
 
@@ -171,10 +181,19 @@ fprintf('  RUN on = %.1f V, off = %.1f V;  OVLO trip = %.1f V, release = %.1f V\
         1.2*Rt/(R4+R5), 1.12*Rt/(R4+R5), 1.2*Rt/R5, 1.1*Rt/R5);
 
 %% 11. Reverse-polarity MOSFET
-fprintf('\n=== 11. Reverse-polarity MOSFET (low side, BSC030N08NS5) ===\n');
+fprintf('\n=== 11. Reverse-polarity MOSFET (low side, IPD046N08N5) ===\n');
 for k = 1:4
     fprintf('  Vin = %2.0f V: Iin = %.2f A, P = %.0f mW\n', P.VinPts(k), R{k}.Iin, 1e3*R{k}.P(end));
 end
+
+%% 12. Gate drive with the TO-252 MOSFETs (LTC7801 DRVCC = 10 V)
+fprintf('\n=== 12. Gate drive (IPD046N08N5, DRVCC = %.0f V, fsw = %.0f kHz) ===\n', P.Vdrv, FSW/1e3);
+Qtot = FHS.qg + FLS.qgSync;  Idrv = Qtot*FSW;
+fprintf('  gate charge per cycle %.0f nC -> DRVCC current %.1f mA (TDSON pair was %.1f mA)\n', 1e9*Qtot, 1e3*Idrv, 1e3*(F117.qg+F117.qgSync)*FSW);
+fprintf('  U1 regulator loss from EXTVCC = 12 V: %.0f mW; EXTVCC fallback (from VIN): %.0f mW at 20 V, %.0f mW at 48 V\n', ...
+        1e3*Idrv*(P.Vextvcc-P.Vdrv), 1e3*Idrv*(20-P.Vdrv), 1e3*Idrv*(48-P.Vdrv));
+CB = 470e-9; Ciss = 2.93e-9;
+fprintf('  boost capacitor C22 = %.0f nF = %.0f x Ciss (datasheet: >= 100 x); droop per cycle %.0f mV\n', 1e9*CB, CB/Ciss, 1e3*FHS.qg/CB);
 end
 
 %% ======================= local functions =======================
