@@ -8,9 +8,9 @@
 
 === 2. MOSFET choice at 200 kHz (HS / LS) ===
   IPD046N08N5 / IPD046N08N5 (TO-252, chosen)   avg eta 5 A = 96.19 %, 7.5 A = 96.13 %
-  FDD86369 / FDD86369 (TO-252)                 avg eta 5 A = 95.79 %, 7.5 A = 95.61 %
-  FDD86369 / IPD046N08N5 (TO-252)              avg eta 5 A = 95.71 %, 7.5 A = 95.60 %
-  BSC117N08NS5 pair (TDSON-8, previous)        avg eta 5 A = 96.71 %, 7.5 A = 96.35 %
+  FDD86369 / FDD86369 (TO-252)                 avg eta 5 A = 95.78 %, 7.5 A = 95.61 %
+  FDD86369 / IPD046N08N5 (TO-252)              avg eta 5 A = 95.71 %, 7.5 A = 95.59 %
+  BSC117N08NS5 pair (TDSON-8, previous)        avg eta 5 A = 96.71 %, 7.5 A = 96.34 %
 
 === 3. Operating points (f = 200 kHz, 5 A) ===
                                            20 V       24 V       36 V       48 V
@@ -32,18 +32,18 @@
   Inductor DCR                            0.218      0.218      0.219      0.220
   Inductor AC (REDEXPERT fit)             0.207      0.315      0.542      0.677
   Sense resistor                          0.176      0.176      0.177      0.177
-  Cin + Cout ESR                          0.003      0.003      0.003      0.003
+  Cin + Cout ESR                          0.005      0.005      0.004      0.004
   Output connector + copper               0.150      0.150      0.150      0.150
   UVLO/OVLO divider                       0.000      0.001      0.001      0.002
   Input connector + copper                0.053      0.037      0.017      0.010
   Reverse-polarity FET (optional)         0.047      0.035      0.023      0.026
-  TOTAL                                   1.815      2.012      2.581      3.113
-  Efficiency [%]                          97.06      96.75      95.88      95.07
+  TOTAL                                   1.816      2.014      2.583      3.115
+  Efficiency [%]                          97.06      96.75      95.87      95.07
   average efficiency = 96.19 %  ->  efficiency bonus ~ +16.2 points
   (base converter without the reverse-polarity add-on: 96.24 %)
 
 === 4. Overload 7.5 A (f = 200 kHz) ===
-  Vin = 20 V  eta = 96.76 %  Ploss = 3.01 W  Ipk = 8.05 A  Iin = 4.65 A
+  Vin = 20 V  eta = 96.76 %  Ploss = 3.02 W  Ipk = 8.05 A  Iin = 4.65 A
   Vin = 24 V  eta = 96.56 %  Ploss = 3.21 W  Ipk = 8.18 A  Iin = 3.88 A
   Vin = 36 V  eta = 95.92 %  Ploss = 3.83 W  Ipk = 8.41 A  Iin = 2.61 A
   Vin = 48 V  eta = 95.29 %  Ploss = 4.45 W  Ipk = 8.52 A  Iin = 1.97 A
@@ -60,10 +60,10 @@
   short circuit: foldback to about 40 % of the limit, then REGSD hiccup (LTspice: sim/ltspice/builtin_limit/)
 
 === 6. Output / input ripple ===
-  Vin = 20 V  dI = 1.09 A  Vout ripple ~  17.6 mV pp (limit 120)  Vin ripple (ceramic only) ~ 1.00 V pp
-  Vin = 24 V  dI = 1.36 A  Vout ripple ~  22.0 mV pp (limit 120)  Vin ripple (ceramic only) ~ 1.04 V pp
-  Vin = 36 V  dI = 1.82 A  Vout ripple ~  29.3 mV pp (limit 120)  Vin ripple (ceramic only) ~ 0.93 V pp
-  Vin = 48 V  dI = 2.05 A  Vout ripple ~  33.0 mV pp (limit 120)  Vin ripple (ceramic only) ~ 0.78 V pp
+  Vin = 20 V  dI = 1.09 A  Vout ripple ~  19.1 mV pp (limit 120)  Vin ripple (ceramic only, 15.9 uF) ~ 0.38 V pp
+  Vin = 24 V  dI = 1.36 A  Vout ripple ~  23.9 mV pp (limit 120)  Vin ripple (ceramic only, 14.8 uF) ~ 0.42 V pp
+  Vin = 36 V  dI = 1.82 A  Vout ripple ~  31.9 mV pp (limit 120)  Vin ripple (ceramic only, 11.4 uF) ~ 0.49 V pp
+  Vin = 48 V  dI = 2.05 A  Vout ripple ~  35.8 mV pp (limit 120)  Vin ripple (ceramic only,  8.6 uF) ~ 0.54 V pp
 
 === 7. Component stresses ===
   MOSFET VDS: 48 V + 25 % ringing = 60 V vs 80 V rating
@@ -80,8 +80,9 @@
 === 9. Feedback divider and Type II compensation ===
   VOUT = 0.8*(1+RB/RA) = 12.000 V  (RA = 10.0k, RB = 140k, 0.1 %)
   worst case (VFB 0.788-0.812 V, 0.1 % resistors): 11.798 - 12.203 V  (spec 11.76-12.24 V)
+  trim: R29 = 1.5k in series with RB -> 12.120 V (+1.00 %); R30 = 110 R in series with RA -> 11.878 V (-1.02 %)
   assumed Gcs = 6.12 A/V (to be confirmed in simulation)
-  fc = 15 kHz -> RC = 16.2 k, CC = 3.28 nF, CC2 = 98 pF
+  fc = 15 kHz -> RC = 15.7 k, CC = 3.39 nF, CC2 = 102 pF
 
 === 10. UVLO / OVLO divider ===
   RUN on = 17.0 V, off = 15.9 V;  OVLO trip = 55.6 V, release = 50.9 V

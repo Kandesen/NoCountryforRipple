@@ -40,8 +40,13 @@ P.kPar  = 2.0;    % switching-time multiplier for PCB/package inductance
 P.L = 22e-6;  P.DCR = 7e-3;  P.kCu = 1.24;  P.Isat = 18;
 P.Rsense = 7e-3;   P.RsTol = 0.01;  P.RsTc = 50e-6;   % R5: Yageo PA2512FKE7T0R007E, 1 %, +-50 ppm/K, 3 W
 P.Rfilt = 1.0;     P.Isnsn = 850e-6;                  % R6/R7 sense filter; SENSE- input current at VOUT = 12 V
-P.CinCer = 6*1.0e-6;  P.EsrCin  = 3e-3/6;     % 6 x 2.2 uF / 100 V X7R 1210 (DC-bias derated)
-P.CoCer  = 4*10e-6;   P.EsrCoC  = 3e-3/4;     % 4 x 22 uF / 25 V X7R 1210 (DC-bias derated)
+P.EsrCin = 3e-3/4;   % C2-C5: 4 x 4.7 uF / 100 V X7R 1210 (Samsung CL32B475KCVZW6E)
+% C2-C5 capacitance under DC bias, per capacitor, 25 C, 1 kHz: Samsung Component Library DC-bias data
+% for CL32B475KCJZ4N (same 1210 / 4.7 uF / 100 V / X7R; CL32B475KCVZW6E itself is not in the library)
+P.CinV   = [0 20 24 36 48 60];
+P.CinPer = [4.91 3.98 3.71 2.84 2.16 1.63]*1e-6;
+P.CinCer = @(v) 4*interp1(P.CinV, P.CinPer, v);   % 15.9 uF at 20 V ... 8.7 uF at 48 V
+P.CoCer  = 4*8.9e-6;  P.EsrCoC  = 3e-3/4;     % 4 x 22 uF / 25 V X7R 1210 (CL32B226KAJNNNE): 8.9 uF each at 12 V (Samsung DC-bias data)
 P.CoPoly = 100e-6;    P.EsrPoly = 36e-3;      % 1 x 100 uF / 25 V polymer (KEMET A768EB107M1ELAS036)
 P.Rconn = 2e-3;  P.RpcbIn = 1.5e-3;  P.RpcbOut = 2.0e-3;
 P.Ruvlo = 1.1e6;  P.RrpGate = 100e3;  P.VrpZ = 12;
@@ -138,9 +143,9 @@ for v = P.VinPts
     zc = 1/(1j*w*P.CoCer) + P.EsrCoC;   zp = 1/(1j*w*P.CoPoly) + P.EsrPoly;
     z  = 1/(1/zc + 1/zp);
     dv = r.dI*abs(z)*0.81*1.25;          % triangle fundamental, 25 % margin for harmonics
-    dvin = P.IoRated*r.D*(1-r.D)/(FSW*P.CinCer);
-    fprintf('  Vin = %2.0f V  dI = %.2f A  Vout ripple ~ %5.1f mV pp (limit 120)  Vin ripple (ceramic only) ~ %.2f V pp\n', ...
-            v, r.dI, 1e3*dv, dvin);
+    dvin = P.IoRated*r.D*(1-r.D)/(FSW*P.CinCer(v));
+    fprintf('  Vin = %2.0f V  dI = %.2f A  Vout ripple ~ %5.1f mV pp (limit 120)  Vin ripple (ceramic only, %4.1f uF) ~ %.2f V pp\n', ...
+            v, r.dI, 1e3*dv, 1e6*P.CinCer(v), dvin);
 end
 
 %% 7. Stresses and 8. MOSFET temperatures
@@ -167,6 +172,9 @@ RA = 10.0e3; RB = 140e3;
 fprintf('  VOUT = 0.8*(1+RB/RA) = %.3f V  (RA = 10.0k, RB = 140k, 0.1 %%)\n', P.Vfb*(1+RB/RA));
 fprintf('  worst case (VFB 0.788-0.812 V, 0.1 %% resistors): %.3f - %.3f V  (spec 11.76-12.24 V)\n', ...
         0.788*(1+RB*0.999/(RA*1.001)), 0.812*(1+RB*1.001/(RA*0.999)));
+% R29 / R30: 0-ohm trim links in series with RB (top) and RA (bottom)
+fprintf('  trim: R29 = 1.5k in series with RB -> %.3f V (%+.2f %%); R30 = 110 R in series with RA -> %.3f V (%+.2f %%)\n', ...
+        P.Vfb*(1+(RB+1.5e3)/RA), 100*((1+(RB+1.5e3)/RA)/(1+RB/RA)-1), P.Vfb*(1+RB/(RA+110)), 100*((1+RB/(RA+110))/(1+RB/RA)-1));
 Gcs = (P.Vsense(2)/P.Rsense)/(2.2-0.45);   % ITH 0.45 V -> 0 A, ~2.2 V -> VSENSE(max) (assumed)
 fc  = 15e3;  Co = P.CoCer + P.CoPoly;
 RC  = 2*pi*fc*Co/((P.Vfb/P.Vo)*P.gmEA*Gcs);
